@@ -155,7 +155,7 @@ def build():
     SLAB = dict(it=["Le origini","Lingua e dialetto","I canti e chi li scrive","I musical","M' Shalem","La discografia","Rave 4 Christ","In scena","Luce di speranza"],
       en=["Origins","Language and dialect","The songs and who writes them","The musicals","M' Shalem","The discography","Rave 4 Christ","On stage","Luce di speranza"],
       es=["Los orígenes","Lengua y dialecto","Los cantos y quienes los escriben","Los musicales","M' Shalem","La discografía","Rave 4 Christ","En escena","Luce di speranza"])
-    SLINK = dict(it="Iossa e Madre del Canto Nuovo sono realtà inseparabili, per storia e per lavoro.", en="Iossa and Madre del Canto Nuovo are inseparable, in history and in work.", es="Iossa y Madre del Canto Nuovo son realidades inseparables, por historia y por trabajo.")
+    SLINK = dict(it="Potrebbe interessarti", en="You might be interested", es="Podría interesarte")
     story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<details><summary>{e(SLAB[l][k])}</summary><p>{e(t)}</p></details>" for k, t in enumerate(TXT["story"][l])) + f'<p class="sl">{e(SLINK[l])}</p><p class="sl2"><a class="btn" href="https://iossa.me" target="_blank" rel="noopener">iossa.me</a> <a class="btn" href="https://madredelcantonuovo.musica.ar" target="_blank" rel="noopener">madredelcantonuovo.musica.ar</a></p></div>' for l in ("it","en","es"))
     MENU = [("uscite", ("Ultime uscite","Latest releases","Últimos lanzamientos")),
             ("disco", ("Discografia completa","Full discography","Discografía completa")),

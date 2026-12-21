@@ -106,6 +106,7 @@ SCORES = {
  "figlio-di-re": [("PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
  "mshalem": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
  "mshalem-en": [("LYRICS AND CHORDS (EN)", "/scores/mshalem-fulfilled-in-you-lyrics-chords.pdf")],
+ "mshalem-es": [("LETRAS Y ACORDES (ES)", "/scores/mshalem-todo-se-cumple-en-ti-letras-acordes.pdf")],
  "ti-faro": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
  "famiglia": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
  "breve-istante": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],

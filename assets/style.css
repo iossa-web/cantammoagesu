@@ -98,3 +98,15 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .scorenote{margin:20px 16px 0;text-align:center;color:#fff;font-size:.95rem}
 .cover{position:relative}
 .cover[data-res]::after{content:"";position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,.42) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M3 7h18M3 11h18M3 15h18M3 19h18' opacity='.55'/%3E%3Cpath d='M12 17V5l5 2'/%3E%3Cellipse cx='10' cy='17' rx='2.4' ry='1.8' fill='%23fff' stroke='none'/%3E%3C/svg%3E") center/18px no-repeat;opacity:.8;pointer-events:none}
+/* allineamento copertine e layout desktop */
+.cover{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.cover .ct{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.cover img{flex:none}
+.grid{align-items:start}
+@media (min-width:700px){
+ .grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));max-width:1240px;gap:28px 22px;padding:0 24px}
+ .reel h2{margin-left:max(24px,calc((100vw - 1240px)/2 + 24px))}
+ .reel-track{padding-left:max(24px,calc((100vw - 1240px)/2 + 24px));scroll-padding-left:max(24px,calc((100vw - 1240px)/2 + 24px));gap:22px}
+ .cover{flex-basis:230px}
+ .sorts,.filters{max-width:1240px;margin-left:auto;margin-right:auto}
+}

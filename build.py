@@ -101,6 +101,15 @@ VIDS = {
  "mshalem-musical": [("E-30WHc-n80","Via Crucis vivente completa")],
 }
 SP = "https://open.spotify.com/album/"
+SCORES = {
+ "davide": [("TESTO E ACCORDI (IT)", "/scores/al-figlio-di-davide-testo-accordi.pdf"), ("LETRA Y ACORDES (ES)", "/scores/al-hijo-de-david-letra-acordes.pdf")],
+ "figlio-di-re": [("PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
+ "ti-faro": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
+ "famiglia": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
+ "breve-istante": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
+ "libano": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
+}
+SCORE_NOTE = dict(it="Qui trovi anche accordi e spartiti: apri un brano e scarica il PDF.", en="Chords and scores are here too: open a song and download the PDF.", es="Acá encontrás también acordes y partituras: abrí un tema y descargá el PDF.")
 def links(r):
     id, title, date, kind, sp, ak, yt, views, se, pre = r
     out = []
@@ -109,6 +118,7 @@ def links(r):
     if yt and id not in VIDS: out.append(("YOUTUBE", "https://www.youtube.com/watch?v=" + yt))
     if ak: out.append(("APPLE MUSIC", APPLE[ak]))
     if id == "davide": out.append(("APPLE MUSIC (ES)", APPLE["Al Hijo de David"]))
+    out += SCORES.get(id, [])
     return out
 PAYPAL_URL = "https://www.paypal.me/angeloiossa"  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.
 DONA = dict(
@@ -203,6 +213,7 @@ def build():
 <section class="reel" id="uscite">
 <h2>ULTIME USCITE</h2>
 <div class="reel-track">{reel_html}</div>
+<p class="scorenote">{"".join(f'<span class="tl" lang="{l}">{e(SCORE_NOTE[l])}</span>' for l in ("it","en","es"))}</p>
 <p class="more"><button id="more" aria-expanded="false" aria-controls="disco">VEDI DISCOGRAFIA COMPLETA</button></p>
 <div id="disco" hidden>
 <p class="sorts" role="group" aria-label="Ordina"><button data-s="date" aria-pressed="true">PIÙ RECENTI</button><button data-s="title" aria-pressed="false">A–Z</button><button data-s="pop" aria-pressed="false">PIÙ ASCOLTATE</button><button data-s="season" aria-pressed="false">TEMPO LITURGICO</button></p>

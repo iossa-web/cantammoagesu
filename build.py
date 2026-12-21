@@ -75,7 +75,6 @@ def build():
 <section class="hero">
 <h1 class="sr">{e(TXT['title'])}</h1>
 <img class="logo" src="/images/logo.webp" width="1200" height="737" alt="Cantàmmo a Gesù! Musica Cattolica Napoli" fetchpriority="high">
-<div class="photo"><img src="/images/people.webp" width="1600" height="685" alt="Il gruppo di Cantàmmo a Gesù!"></div>
 <p class="motto">{e(TXT['desc'])}</p>
 </section>
 <section class="ig">

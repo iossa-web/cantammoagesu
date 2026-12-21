@@ -45,10 +45,40 @@ IG_EMBED = (
     '<script async src="//www.instagram.com/embed.js"></script>'
 )
 
+RELEASES = [
+ dict(id="misteri", img="misteri", title="I Misteri del Rosario", date="2026-10-07", kind="Album",
+  by="Cantàmmo a Gesù!",
+  note="Compilation di canzoni già uscite, per pregare i 20 misteri del Rosario con un brano specifico.",
+  tracks=["Rallégrati, piena di grazia","Benedetta tu fra le donne","Il Bambino Gesù","Madre del Canto Nuovo","Abbà è con me","Figlio di Re","Per un breve istante","Vieni e vedi","Tu Sei L'Eternità","Gesù Mio (Comunione Spirituale)","Getsemani","Anima Christi","O Rex Iudaeorum","M' Shalem - Musical Version","Tutto è Compiuto","Gesù è vivo!","La Via Dell'Amor","Soffia Forte","Vieni dal libano","Montesanto"],
+  spotify="https://open.spotify.com/album/2nr1DRO8OEaXDQRGaAc3y5"),
+ dict(id="te-la-gloria", img="te-la-gloria", title="A Te la gloria", date="2026-05-31", kind="Singolo",
+  by="Dylan, Iossa, Antonio Agata",
+  note="Canto nato ispirandosi ad Apocalisse 4, dove tutto il cielo proclama la grandezza, la santità e la gloria di Dio. Scritto e prodotto da Dylan Varriale.",
+  tracks=[], spotify="https://open.spotify.com/album/64pcTXtF1anmg97TZu81p2"),
+ dict(id="sacro-manto", img="sacro-manto", title="Il Sacro Manto", date="2026-05-29", kind="Singolo",
+  by="Iossa",
+  note="Canto nato pregando il Sacro Manto di San Giuseppe.",
+  tracks=[], spotify="https://open.spotify.com/album/4Elmx1ulHBhzgn6GC6KcqN"),
+ dict(id="madre", img="madre-del-canto-nuovo", title="Madre del Canto Nuovo", date="2026-05-22", kind="Singolo",
+  by="Iossa",
+  note="",
+  tracks=[], spotify="https://open.spotify.com/album/6nWIBi2UV8Cw3A0XWQyOWb"),
+ dict(id="davide", img="al-figlio-di-davide", title="Al Figlio di Davide · Al Hijo de David", date="2026-03-27", kind="Singolo",
+  by="Iossa, Vivencias Música",
+  note="Canto d'ingresso o di processione per la Domenica delle Palme, in italiano e in spagnolo.",
+  tracks=[], spotify="https://open.spotify.com/album/7eHHL5VeSfw7F6JfG0HRL7"),
+]
+
 def social(key, label):
     return f'<a class="soc" href="{L[key]}" target="_blank" rel="noopener" aria-label="{e(label)}">{ICON[key]}</a>'
 
 def build():
+    reel_html = "".join(f'<button class="cover" data-id="{r["id"]}" aria-label="{e(r["title"])}"><img src="/images/covers/{r["img"]}.webp" width="360" height="360" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span></button>' for r in RELEASES)
+    def dlg(r):
+        tl = ("<ol>"+"".join(f"<li>{e(t)}</li>" for t in r["tracks"])+"</ol>") if r["tracks"] else ""
+        note = f"<p>{e(r['note'])}</p>" if r["note"] else ""
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p>{note}{tl}<p><a class="btn" href="{e(r["spotify"])}" target="_blank" rel="noopener">SPOTIFY ↗</a></p></div></div></dialog>'
+    dialogs_html = "".join(dlg(r) for r in RELEASES)
     page = f"""<!doctype html>
 <html lang="it">
 <head>
@@ -77,6 +107,11 @@ def build():
 <img class="logo" src="/images/logo.webp" width="1200" height="737" alt="Cantàmmo a Gesù! Musica Cattolica Napoli" fetchpriority="high">
 <p class="motto">{e(TXT['desc'])}</p>
 </section>
+<section class="reel" id="uscite">
+<h2>ULTIME USCITE</h2>
+<div class="reel-track">{reel_html}</div>
+</section>
+{dialogs_html}
 <section class="ig">
 <h2>{e(TXT['ig'])}</h2>
 <div class="ig-box">{IG_EMBED}</div>
@@ -102,6 +137,7 @@ def build():
 </section>
 </main>
 <footer><p>© 2026 Cantàmmo a Gesù! Musica Cattolica Napoli</p></footer>
+<script>document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
 </body>
 </html>
 """

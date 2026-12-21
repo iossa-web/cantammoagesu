@@ -107,6 +107,11 @@ def links(r):
     if ak: out.append(("APPLE MUSIC", APPLE[ak]))
     if id == "davide": out.append(("APPLE MUSIC (ES)", APPLE["Al Hijo de David"]))
     return out
+PAYPAL_URL = ""  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.
+DONA = dict(
+  it=("SOSTIENI IL LAVORO", "Testi, partiture e basi musicali sono e saranno scaricabili gratuitamente, man mano che il catalogo viene organizzato. Se vuoi, puoi contribuire liberamente al lavoro editoriale, che continua ancora oggi.", "DONA CON PAYPAL"),
+  en=("SUPPORT THE WORK", "Lyrics, scores and backing tracks are and will be free to download, as the catalog gets organized. If you wish, you can freely contribute to the editorial work, which is still ongoing today.", "DONATE WITH PAYPAL"),
+  es=("APOYÁ EL TRABAJO", "Letras, partituras y bases musicales son y serán de descarga gratuita, a medida que se organice el catálogo. Si querés, podés contribuir libremente con el trabajo editorial, que continúa hoy.", "DONAR CON PAYPAL"))
 RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
@@ -143,6 +148,9 @@ def build():
         igl = f'<a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
         return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{e(TXT["maps"])} ↗</a>{igl}</li>'
     story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in TXT["story"][l]) + "</div>" for l in ("it","en","es"))
+    dona_html = ""
+    if PAYPAL_URL:
+        dona_html = '<section class="dona" id="sostieni">' + "".join(f'<div class="tl" lang="{l}"><h2>{e(DONA[l][0])}</h2><p>{e(DONA[l][1])}</p><p><a class="btn" href="{e(PAYPAL_URL)}" target="_blank" rel="noopener">{e(DONA[l][2])}</a></p></div>' for l in ("it","en","es")) + "</section>"
     places_html = "".join(place(*x) for x in PLACES)
     page = f"""<!doctype html>
 <html lang="it">
@@ -190,6 +198,7 @@ def build():
 <h2>{e(TXT['ig'])}</h2>
 <div class="ig-box">{IG_EMBED}</div>
 </section>
+{dona_html}
 <section class="find" id="dove-trovarci">
 <div class="find-grid">
 <div class="col">

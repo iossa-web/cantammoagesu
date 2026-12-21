@@ -115,6 +115,7 @@ DONA = dict(
   es=("APOYÁ EL TRABAJO", "Letras, partituras y bases musicales son y serán de descarga gratuita, a medida que se organice el catálogo. Si querés, podés contribuir libremente con el trabajo editorial, que continúa hoy.", "DONAR CON PAYPAL"))
 REMOTE = {"ardsc": "https://i.scdn.co/image/ab67616d00001e029a296be6b84f855d20d08a85"}
 def cov(i): return REMOTE.get(i) or f"/images/covers/{i}.webp"
+DONA_NOTE = dict(it="Puoi scrivere nella causale del pagamento: Contributo Cantàmmo a Gesù!", en="You can write in the payment note: Contributo Cantàmmo a Gesù!", es="Podés escribir en el concepto del pago: Contributo Cantàmmo a Gesù!")
 RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
@@ -153,7 +154,7 @@ def build():
     story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in TXT["story"][l]) + "</div>" for l in ("it","en","es"))
     dona_html = ""
     if PAYPAL_URL:
-        dona_html = '<section class="dona" id="sostieni">' + "".join(f'<div class="tl" lang="{l}"><h2>{e(DONA[l][0])}</h2><p>{e(DONA[l][1])}</p><p><a class="btn" href="{e(PAYPAL_URL)}" target="_blank" rel="noopener">{e(DONA[l][2])}</a></p></div>' for l in ("it","en","es")) + "</section>"
+        dona_html = '<section class="dona" id="sostieni">' + "".join(f'<div class="tl" lang="{l}"><h2>{e(DONA[l][0])}</h2><p>{e(DONA[l][1])}</p><p><a class="btn" href="{e(PAYPAL_URL)}" target="_blank" rel="noopener">{e(DONA[l][2])}</a></p><p class="note">{e(DONA_NOTE[l])}</p></div>' for l in ("it","en","es")) + "</section>"
     places_html = "".join(place(*x) for x in PLACES)
     page = f"""<!doctype html>
 <html lang="it">

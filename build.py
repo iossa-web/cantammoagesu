@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Genera index.html. Solo libreria standard. Uso: python3 build.py"""
-import html, pathlib
+import html, pathlib, urllib.parse
 ROOT = pathlib.Path(__file__).parent
 SITE = "https://www.cantammoagesu.com"
 
@@ -10,8 +10,7 @@ L = dict(
     tiktok="https://www.tiktok.com/@cantammoagesu",
     instagram="https://www.instagram.com/cantammoagesu/",
     parrocchia_ig="https://www.instagram.com/parrocchiadimontesanto/",
-    maps_embed="https://www.google.com/maps?q=Piazza+Montesanto+26,+80135+Napoli&output=embed",
-    maps="https://www.google.com/maps/search/?api=1&query=Piazza+Montesanto+26+80135+Napoli&query_place_id=ChIJ1_nM5lsIOxMRapJmXCDwpgE",
+    maps="https://www.google.com/maps/search/?api=1&query=",
 )
 TXT = dict(
     title="Cantàmmo a Gesù! Musica Cattolica Napoli",
@@ -24,9 +23,8 @@ TXT = dict(
     where="DOVE TROVARCI",
     social="SUI SOCIAL",
     email="EMAIL",
-    city="IN CITTÀ",
-    city_t="Siamo i giovani della parrocchia Santa Maria di Montesanto a Napoli.",
-    addr="Piazza Montesanto, 26, 80135 Napoli NA",
+    city="DOVE CI TROVI A NAPOLI",
+    city_t="Il progetto è nato nella parrocchia di Santa Maria di Montesanto. Oggi i giovani di Cantàmmo a Gesù! operano in più parrocchie.",
     maps="Apri in Maps",
     ig="DAL NOSTRO INSTAGRAM",
 )
@@ -91,6 +89,17 @@ def build():
         btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
         return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p>{note}{tl}<p class="btns">{btns}</p></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
+    PLACES = [
+        ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto", None),
+        ("Parrocchia Nostra Signora del Sacro Cuore", "Via Vincenzo Scala 25, Vomero, Napoli", "", None),
+        ("Scuola di Evangelizzazione diocesana", "La Tenda, Parrocchia Immacolata a Taverna Noce, Via Madonnelle 346, Napoli", "ogni venerdì alle 20:30 (avviso di ottobre 2026)", "https://www.instagram.com/scuoladievangelizzazione/"),
+    ]
+    def place(n, addr, note, ig):
+        q = urllib.parse.quote_plus(addr)
+        extra = f'<span class="pn">{e(note)}</span>' if note else ""
+        igl = f' · <a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
+        return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{e(TXT["maps"])} ↗</a>{igl}</li>'
+    places_html = "".join(place(*x) for x in PLACES)
     page = f"""<!doctype html>
 <html lang="it">
 <head>
@@ -147,10 +156,7 @@ def build():
 <div class="col">
 <h3>{e(TXT['city'])}</h3>
 <p>{e(TXT['city_t'])}</p>
-<p><a class="plain" href="{L['parrocchia_ig']}" target="_blank" rel="noopener">Instagram ↗</a></p>
-<p>{e(TXT['addr'])}</p>
-<iframe class="map" src="{e(L['maps_embed'])}" width="600" height="320" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mappa: {e(TXT['addr'])}" allowfullscreen></iframe>
-<p><a class="btn light" href="{e(L['maps'])}" target="_blank" rel="noopener">{e(TXT['maps'])} ↗</a></p>
+<ul class="places">{places_html}</ul>
 </div>
 </div>
 </section>

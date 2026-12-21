@@ -1,3 +1,4 @@
+import re
 import urllib.parse
 #!/usr/bin/env python3
 """Genera index.html. Solo libreria standard. Uso: python3 build.py"""
@@ -81,7 +82,7 @@ from releases import R, S
 from catalog import DESC, TRACKS, CREDITS
 from lyrics import L as LY, ALIAS
 def lykey(t):
-    k=t.lower().replace("’","'"); k=ALIAS.get(k,k); return k if k in LY else None
+    k=t.lower().replace("’","'").replace("‘","'"); k=re.sub(r" - live$","",k); k=ALIAS.get(k,k); return k if k in LY else None
 from icons import ICONS
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items()) + "</svg>"
 APPLE = dict(l.rstrip("\n").split("|") for l in open(ROOT/"apple.txt", encoding="utf-8"))

@@ -87,7 +87,7 @@ NOTES = {
  "madre": dict(by="Iossa"),
  "davide": dict(by="Iossa, Vivencias Música", note="Canto d'ingresso o di processione per la Domenica delle Palme, in italiano e in spagnolo."),
 }
-TAGN = dict(maria="Maria", liturgia="Liturgia", matrimonio="Matrimonio", musical="Musical", santi="Santi", eucaristia="Eucaristia e comunione", animazione="Animazione")
+TAGN = dict(maria="Maria", liturgia="Liturgia", matrimonio="Matrimonio", musical="Musical", santi="Santi", eucaristia="Eucaristia e comunione", animazione="Animazione", adorazione="Adorazione", spartiti="Accordi e spartiti")
 TAGS = {"misteri":"maria","madre":"maria","ave-maria":"maria","montesanto":"maria","a-fede":"maria",
  "sacro-manto":"santi","canto-santi":"santi","via-amor":"santi","san-giuse":"santi",
  "davide":"liturgia","alleluia":"liturgia","alleluia-messa":"liturgia",
@@ -135,7 +135,7 @@ RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
     RELEASES.append(dict(id=r[0], img=r[0], title=r[1], date=r[2], kind=r[3], by=n.get("by", "Cantàmmo a Gesù!"), note=n.get("note", ""),
-        tracks=n.get("tracks", []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split(), views=r[7] or 0, season=r[8]))
+        tracks=n.get("tracks", []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split() + (["spartiti"] if r[0] in SCORES else []), views=r[7] or 0, season=r[8]))
 RELEASES.sort(key=lambda r: r["date"], reverse=True)
 
 def social(key, label):
@@ -154,7 +154,7 @@ def build():
         if r["videos"]:
             vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{e(t)}</span></a>' for v, t in r["videos"]) + "</div>"
         btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),
@@ -220,7 +220,7 @@ def build():
 <p class="more"><button id="more" aria-expanded="false" aria-controls="disco">VEDI DISCOGRAFIA COMPLETA</button></p>
 <div id="disco" hidden>
 <p class="sorts" role="group" aria-label="Ordina"><button data-s="date" aria-pressed="true">PIÙ RECENTI</button><button data-s="title" aria-pressed="false">A–Z</button><button data-s="pop" aria-pressed="false">PIÙ ASCOLTATE</button><button data-s="season" aria-pressed="false">TEMPO LITURGICO</button></p>
-<p class="filters" id="filters" role="group" aria-label="Filtra per tema"><button data-f="" aria-pressed="true">TUTTI</button>{"".join(f'<button data-f="{k}" aria-pressed="false">{e(v.upper())}</button>' for k, v in TAGN.items())}</p>
+<p class="filters" id="filters" role="group" aria-label="Filtra per tema"><button data-f="" aria-pressed="true">TUTTI</button>{"".join(f'<button data-f="{k}" aria-pressed="false">{e(v.upper())}</button>' for k, v in TAGN.items() if any(k in x["tags"] for x in RELEASES))}</p>
 <div class="grid" id="grid" data-sort="date">{grid_html}</div>
 </div>
 </section>

@@ -10,7 +10,9 @@ a{color:inherit}
 .pill{font:800 .72rem/1 var(--sans);letter-spacing:.12em;text-decoration:none;border:1.5px solid var(--fg);border-radius:99px;padding:10px 16px}
 .hero{position:relative;padding:76px 0 0;text-align:center;overflow:hidden;background:linear-gradient(#1a74b4 0%,#3d9bd6 45%,#8fd0ee 68%,#f9d56b 88%,#f6a73e 100%)}
 .hero .logo{width:min(92%,760px);margin:0 auto;position:relative;z-index:1}
-.motto{position:relative;z-index:3;margin:8px 0 0;padding:56px 16px 48px;font:italic 700 1.15rem/1.4 var(--sans);color:var(--navy)}
+.motto{position:relative;z-index:3;margin:8px 0 0;padding:56px 16px 16px;font:italic 300 1.15rem/1.4 var(--sans);letter-spacing:.06em;color:var(--navy)}
+.about{position:relative;z-index:3;max-width:620px;margin:0 auto;padding:0 16px 16px;color:var(--navy)}.about p{margin:0;font-size:1rem;line-height:1.6}
+.langs{position:relative;z-index:3;margin:0;padding:0 16px 40px;display:flex;gap:8px;justify-content:center}.langs button{font:600 .8rem var(--sans);letter-spacing:.08em;padding:6px 12px;border:1px solid var(--navy);border-radius:99px;background:none;color:var(--navy);cursor:pointer}.langs button[aria-pressed=true]{background:var(--navy);color:#fff}
 .btn{display:inline-block;font:800 .8rem/1 var(--sans);letter-spacing:.12em;text-decoration:none;background:#fff;color:var(--navy);border-radius:99px;padding:15px 24px}
 .btn.light{background:transparent;color:#fff;border:1.5px solid #fff}
 .find{color:#fff;text-align:center;padding:64px 16px 72px;background:
@@ -57,3 +59,16 @@ dialog[open] .card{animation:flip .45s ease}
 .inf ol{columns:1;padding-left:1.4em;margin:12px 0;font-size:.9rem}
 .inf .btn{background:var(--navy);color:#fff}
 @media (min-width:700px){.card{grid-template-columns:300px 1fr;align-items:start}.card>img{max-width:none}.inf ol{columns:2}}
+.more{margin:8px 16px 0;text-align:center}
+.more button,.sorts button{font:800 .8rem/1 var(--sans);letter-spacing:.12em;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:14px 22px;cursor:pointer}
+.sorts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:28px 16px 20px}
+.sorts button{padding:10px 16px;font-size:.72rem}
+.sorts button[aria-pressed=true]{background:#fff;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;padding:0 16px}
+.grid .cover{flex:none;min-width:0}
+.cover .cs{display:none;color:#f5c34d;font-size:.72rem;font-weight:600;letter-spacing:.04em;margin-top:2px}
+.grid[data-sort=season] .cs{display:block}
+.inf .btns{display:flex;flex-wrap:wrap;gap:8px}
+.inf .btns .btn{padding:13px 16px;font-size:.72rem}
+@media (min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1000px;margin:0 auto}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

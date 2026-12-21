@@ -152,7 +152,11 @@ def build():
         extra = f'<span class="pn">{e(note)}</span>' if note else ""
         igl = f'<a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
         return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{e(TXT["maps"])} ↗</a>{igl}</li>'
-    story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in TXT["story"][l]) + "</div>" for l in ("it","en","es"))
+    SLAB = dict(it=["Le origini","Lingua e dialetto","I canti e chi li scrive","I musical","M' Shalem","La discografia","Rave 4 Christ","In scena","Luce di speranza"],
+      en=["Origins","Language and dialect","The songs and who writes them","The musicals","M' Shalem","The discography","Rave 4 Christ","On stage","Luce di speranza"],
+      es=["Los orígenes","Lengua y dialecto","Los cantos y quienes los escriben","Los musicales","M' Shalem","La discografía","Rave 4 Christ","En escena","Luce di speranza"])
+    SLINK = dict(it="Iossa e Madre del Canto Nuovo sono realtà inseparabili, per storia e per lavoro.", en="Iossa and Madre del Canto Nuovo are inseparable, in history and in work.", es="Iossa y Madre del Canto Nuovo son realidades inseparables, por historia y por trabajo.")
+    story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<details><summary>{e(SLAB[l][k])}</summary><p>{e(t)}</p></details>" for k, t in enumerate(TXT["story"][l])) + f'<p class="sl">{e(SLINK[l])}</p><p class="sl2"><a class="btn" href="https://iossa.me" target="_blank" rel="noopener">iossa.me</a> <a class="btn" href="https://madredelcantonuovo.musica.ar" target="_blank" rel="noopener">madredelcantonuovo.musica.ar</a></p></div>' for l in ("it","en","es"))
     dona_html = ""
     if PAYPAL_URL:
         dona_html = '<section class="dona" id="sostieni">' + "".join(f'<div class="tl" lang="{l}"><h2>{e(DONA[l][0])}</h2><p>{e(DONA[l][1])}</p><p><a class="btn" href="{e(PAYPAL_URL)}" target="_blank" rel="noopener">{e(DONA[l][2])}</a></p><p class="note">{e(DONA_NOTE[l])}</p></div>' for l in ("it","en","es")) + "</section>"

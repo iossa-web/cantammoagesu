@@ -79,3 +79,11 @@ dialog[open] .card{animation:flip .45s ease}
 .card,.inf{min-width:0}.card>*{min-width:0}.card{max-width:100%}
 .dona{padding:56px 16px 64px;text-align:center;background:var(--cream);color:var(--navy)}.dona .tl{max-width:620px;margin:0 auto}.dona h2{margin:0 0 16px;font:800 clamp(1.5rem,6vw,2.3rem)/1.15 var(--serif)}.dona .btn{background:var(--navy);color:#fff}
 .dona .note{font-size:.85rem;opacity:.8;margin-top:.4rem}
+.story details{border-top:1px solid rgba(0,0,0,.15)}.story details:last-of-type{border-bottom:1px solid rgba(0,0,0,.15)}
+.story summary{cursor:pointer;padding:14px 28px 14px 0;font-weight:700;list-style:none;position:relative}
+.story summary::-webkit-details-marker{display:none}
+.story summary::after{content:"+";position:absolute;right:4px;top:12px;font-size:1.3rem;font-weight:400}
+.story details[open] summary::after{content:"–"}
+.story details p{margin:0 0 18px}
+.story .sl{margin:28px 0 12px}.story .sl2{display:flex;flex-wrap:wrap;gap:10px}
+.story .sl2 .btn{display:inline-block;padding:12px 18px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent;text-decoration:none;font-weight:700;letter-spacing:.04em;font-size:.85rem}

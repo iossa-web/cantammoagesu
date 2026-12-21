@@ -118,6 +118,15 @@ SCORES = {
  "famiglia": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
  "breve-istante": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
  "libano": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
+ "a-fede": [("TESTO E ACCORDI", "/scores/a-fede-e-maria-testo-accordi.pdf")],
+ "ammore": [("TESTO E ACCORDI", "/scores/ammore-e-o-nomme-tuojo-testo-accordi.pdf")],
+ "cantammo": [("TESTO E ACCORDI", "/scores/cantammo-a-gesu-testo-accordi.pdf")],
+ "demo": [("TESTO E ACCORDI", "/scores/cantammo-a-gesu-demo-testo-accordi.pdf")],
+ "cielo-aperto": [("TESTO E ACCORDI", "/scores/cielo-aperto-testo-accordi.pdf")],
+ "gesu-mio": [("TESTO E ACCORDI", "/scores/gesu-mio-testo-accordi.pdf"), ("SPARTITO", "/scores/gesu-mio-spartito.pdf")],
+ "bambino": [("TESTO E ACCORDI", "/scores/il-bambino-gesu-testo-accordi.pdf")],
+ "via-amor": [("TESTO E ACCORDI", "/scores/la-via-dellamor-testo-accordi.pdf"), ("SPARTITO", "/scores/la-via-dellamor-spartito.pdf")],
+ "liberi": [("TESTO E ACCORDI", "/scores/liberi-testo-accordi.pdf")],
 }
 SCORE_NOTE = dict(it="Qui trovi anche accordi e spartiti: apri un brano e scarica il PDF.", en="Chords and scores are here too: open a song and download the PDF.", es="Acá encontrás también acordes y partituras: abrí un tema y descargá el PDF.")
 def links(r):

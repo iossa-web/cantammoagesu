@@ -110,3 +110,7 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
  .cover{flex-basis:230px}
  .sorts,.filters{max-width:1240px;margin-left:auto;margin-right:auto}
 }
+.top{transition:background .2s}
+.top.scrolled{background:var(--navy);box-shadow:0 2px 10px #0004}
+.cover:hover img{transform:none}
+@media (hover:hover){.cover:hover img{transform:translateY(-4px)}}

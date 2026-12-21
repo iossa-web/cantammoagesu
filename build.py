@@ -143,7 +143,7 @@ def social(key, label):
 
 def build():
     def cover(r):
-        return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" data-tags="{' '.join(r['tags'])}" aria-label="{e(r["title"])}">'
+        return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" data-tags="{' '.join(r['tags'])}"{' data-res="1"' if "spartiti" in r["tags"] else ""} aria-label="{e(r["title"])}">'
                 f'<img src="{cov(r["img"])}" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{e(S[r["season"]])}</span></button>')
     reel_html = "".join(cover(r) for r in RELEASES[:5])
     grid_html = "".join(cover(r) for r in RELEASES)

@@ -136,3 +136,10 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .card .dt{border-top:1px solid rgba(0,0,0,.15);margin-top:12px}.card .dt:last-of-type{border-bottom:1px solid rgba(0,0,0,.15)}
 .card .dt summary{cursor:pointer;padding:10px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}.card .dt summary::-webkit-details-marker{display:none}.card .dt summary::after{content:"+"}.card .dt[open] summary::after{content:"–"}
 .card .dt p{margin:0 0 8px;font-size:.9rem;line-height:1.45}.card .dt .tl2{padding-bottom:8px}
+
+.lk{background:none;border:0;padding:0;margin:0;font:inherit;color:var(--navy);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:3px;-webkit-appearance:none;appearance:none}
+.lk::after{content:" \00a0\2022 testo";font-size:.75em;opacity:.6;text-decoration:none;display:inline-block}
+.card.back>*:not(.lb):not(.x){display:none}.card:not(.back)>.lb{display:none}
+.card.back{display:block}
+.lb{padding:8px 4px 4px}.lb .bk{-webkit-appearance:none;appearance:none;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
+.lb h3{margin:10px 0 2px}.lb .src{margin:0 0 14px;font-size:.85rem;opacity:.7}.lb .lt p{margin:0 0 16px;white-space:pre-line;line-height:1.5}

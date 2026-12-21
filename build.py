@@ -127,6 +127,18 @@ SCORES = {
  "bambino": [("TESTO E ACCORDI", "/scores/il-bambino-gesu-testo-accordi.pdf")],
  "via-amor": [("TESTO E ACCORDI", "/scores/la-via-dellamor-testo-accordi.pdf"), ("SPARTITO", "/scores/la-via-dellamor-spartito.pdf")],
  "liberi": [("TESTO E ACCORDI", "/scores/liberi-testo-accordi.pdf")],
+ "montesanto": [("TESTO E ACCORDI", "/scores/montesanto-testo-accordi.pdf")],
+ "san-giuse": [("TESTO E ACCORDI", "/scores/san-giuse-testo-accordi.pdf")],
+ "cambia": [("LIBRETTO", "/scores/cambia-in-grazia-anche-il-dolore-libretto.pdf")],
+ "salto": [("'A GENTE 'E DIO · TESTO E ACCORDI", "/scores/a-gente-e-dio-testo-accordi.pdf"), ("VIENI SIGNOR GESÙ · LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf"), ("VIENI E VEDI · TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf")],
+ "gesu-vivo": [("TESTO E ACCORDI", "/scores/gesu-e-vivo-testo-accordi.pdf")],
+ "toccami": [("TESTO E ACCORDI", "/scores/toccami-tocame-senor-testo-accordi.pdf"), ("TESTO E ACCORDI (2)", "/scores/toccami-tocame-senor-testo-accordi-2.pdf")],
+ "tocame": [("TESTO E ACCORDI", "/scores/toccami-tocame-senor-testo-accordi.pdf"), ("TESTO E ACCORDI (2)", "/scores/toccami-tocame-senor-testo-accordi-2.pdf")],
+ "eternita": [("TESTO E ACCORDI", "/scores/tu-sei-leternita-testo-accordi.pdf"), ("PARTE CORALE", "/scores/tu-sei-leternita-coro.pdf")],
+ "prezioso": [("TESTO E ACCORDI", "/scores/tu-sei-prezioso-ai-miei-occhi-testo-accordi.pdf")],
+ "cuore-nuovo": [("TESTO E ACCORDI", "/scores/un-cuore-nuovo-testo-accordi.pdf")],
+ "vieni-vedi": [("TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf")],
+ "vieni-signor": [("LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf")],
 }
 SCORE_NOTE = dict(it="Qui trovi anche accordi e spartiti: apri un brano e scarica il PDF.", en="Chords and scores are here too: open a song and download the PDF.", es="Acá encontrás también acordes y partituras: abrí un tema y descargá el PDF.")
 def links(r):

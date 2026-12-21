@@ -78,12 +78,12 @@ IG_EMBED = (
 )
 
 from releases import R, S
+from catalog import DESC, TRACKS, CREDITS
 from icons import ICONS
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items()) + "</svg>"
 APPLE = dict(l.rstrip("\n").split("|") for l in open(ROOT/"apple.txt", encoding="utf-8"))
 NOTES = {
- "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni già uscite, per pregare i 20 misteri del Rosario con un brano specifico.",
-  tracks=["Rallégrati, piena di grazia","Benedetta tu fra le donne","Il Bambino Gesù","Madre del Canto Nuovo","Abbà è con me","Figlio di Re","Per un breve istante","Vieni e vedi","Tu Sei L'Eternità","Gesù Mio (Comunione Spirituale)","Getsemani","Anima Christi","O Rex Iudaeorum","M' Shalem - Musical Version","Tutto è Compiuto","Gesù è vivo!","La Via Dell'Amor","Soffia Forte","Vieni dal libano","Montesanto"]),
+ "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni per pregare i 20 misteri del Rosario con un brano specifico.",),
  "te-la-gloria": dict(by="Dylan, Iossa, Antonio Agata", note="Canto nato ispirandosi ad Apocalisse 4, dove tutto il cielo proclama la grandezza, la santità e la gloria di Dio. Scritto e prodotto da Dylan Varriale."),
  "ardsc": dict(by="Dylan, Antonio Agata"),
  "sacro-manto": dict(by="Iossa", note="Canto nato pregando il Sacro Manto di San Giuseppe."),
@@ -138,8 +138,8 @@ DONA_NOTE = dict(it="Puoi scrivere nella causale del pagamento: Contributo Cant�
 RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
-    RELEASES.append(dict(id=r[0], img=r[0], title=r[1], date=r[2], kind=r[3], by=n.get("by", "Cantàmmo a Gesù!"), note=n.get("note", ""),
-        tracks=n.get("tracks", []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split() + (["spartiti"] if r[0] in SCORES else []), views=r[7] or 0, season=r[8]))
+    RELEASES.append(dict(id=r[0], img=r[0], title=r[1], date=r[2], kind=r[3], by=n.get("by", "Cantàmmo a Gesù!"), note=n.get("note") or DESC.get(r[0], ""),
+        tracks=TRACKS.get(r[0], []), credits=CREDITS.get(r[0], []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split() + (["spartiti"] if r[0] in SCORES else []), views=r[7] or 0, season=r[8]))
 RELEASES.sort(key=lambda r: r["date"], reverse=True)
 
 def social(key, label):
@@ -152,7 +152,24 @@ def build():
     reel_html = "".join(cover(r) for r in RELEASES[:5])
     grid_html = "".join(cover(r) for r in RELEASES)
     def dlg(r):
-        tl = ("<ol>"+"".join(f"<li>{e(t)}</li>" for t in r["tracks"])+"</ol>") if r["tracks"] else ""
+        tl = ""
+        if len(r["tracks"]) > 1:
+            items, grp, n0, n = [], None, 0, 0
+            tr = [(t, None) if isinstance(t, str) else t for t in r["tracks"]]
+            heads = {i: h for i, (t, h) in enumerate(tr) if h}
+            for i, (t, h) in enumerate(tr):
+                if h:
+                    j = next((k for k in sorted(heads) if k > i), len(tr))
+                    items.append(f'<li class="gh">{e(h)} <small>tracce {i+1}-{j}</small></li>')
+                items.append(f'<li class="t">{e(t)}</li>')
+            tl = f'<ol class="tl2">{"".join(items)}</ol>'
+            if len(tr) > 8:
+                tl = f'<details class="dt"><summary>Tracklist ({len(tr)})</summary>{tl}</details>'
+            else:
+                tl = f'<p class="dh">Tracklist</p>{tl}'
+        cr = ""
+        if r["credits"]:
+            cr = '<details class="dt"><summary>Crediti</summary>' + "".join(f"<p>{e(c)}</p>" for c in r["credits"]) + "</details>"
         note = f"<p>{e(r['note'])}</p>" if r["note"] else ""
         vids = ""
         if r["videos"]:
@@ -164,7 +181,7 @@ def build():
         sb = "".join(_b(*x) for x in r["links"] if x[0] != "file")
         fb = "".join(_b(*x) for x in r["links"] if x[0] == "file")
         btns = f'<div class="streams">{sb}</div>' + (f'<div class="res">{fb}</div>' if fb else "")
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{vids}<div class="btns">{btns}</div></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{cr}{vids}<div class="btns">{btns}</div></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),

@@ -53,12 +53,12 @@ dialog[open] .card{animation:flip .45s ease}
 @keyframes flip{from{transform:perspective(900px) rotateY(-90deg);opacity:0}to{transform:perspective(900px) rotateY(0);opacity:1}}
 .card{position:relative;display:grid;gap:18px;background:var(--cream);border-radius:12px;padding:18px;max-height:90vh;overflow:auto}
 .card>img{width:100%;max-width:320px;margin:0 auto;border-radius:8px}
-.card .x{position:absolute;top:8px;right:12px;background:none;border:0;font-size:2rem;line-height:1;color:var(--navy);cursor:pointer}
+.card .x{position:absolute;top:8px;right:12px;-webkit-appearance:none;appearance:none;background:none;border:0;border-radius:0;box-shadow:none;outline:0;padding:0 4px;margin:0;font:inherit;font-size:2rem;line-height:1;color:var(--navy);cursor:pointer;-webkit-tap-highlight-color:transparent}.card .x:focus,.card .x:focus-visible{outline:0}
 .inf h3{margin:0 0 4px;font:800 1.3rem/1.2 var(--serif)}
 .inf .meta{margin:0 0 12px;color:#456;font-size:.85rem}
-.inf ol{columns:1;padding-left:1.4em;margin:12px 0;font-size:.9rem}
+.inf ol{columns:1;padding-left:1.4em;margin:12px 0;font-size:.9rem}.inf ol.tl2{columns:1;padding:0;margin:0}
 .inf .btn{background:var(--navy);color:#fff}
-@media (min-width:700px){.card{grid-template-columns:300px 1fr;align-items:start}.card>img{max-width:none}.inf ol{columns:2}}
+@media (min-width:700px){.card{grid-template-columns:300px 1fr;align-items:start}.card>img{max-width:none}.inf ol{columns:2}.inf ol.tl2{columns:1}}
 .more{margin:8px 16px 0;text-align:center}
 .more button,.sorts button{font:800 .8rem/1 var(--sans);letter-spacing:.12em;background:transparent;color:#fff;border:1.5px solid #fff;border-radius:99px;padding:14px 22px;cursor:pointer}
 .sorts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:28px 16px 20px}
@@ -129,3 +129,10 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .res{display:flex;flex-wrap:wrap;gap:8px}
 .rb{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border-radius:999px;border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font:700 .72rem/1 var(--sans);letter-spacing:.05em;text-transform:uppercase}
 .rb .fi{width:16px;height:16px}
+
+.card .dh{margin:14px 0 4px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.tl2{list-style:none;margin:0;padding:0;counter-reset:t}.tl2 .t{counter-increment:t;padding:3px 0;font-size:.95rem}.tl2 .t::before{content:counter(t) ". ";opacity:.55;font-variant-numeric:tabular-nums}
+.tl2 .gh{margin:12px 0 2px;font-weight:700;font-size:.9rem}.tl2 .gh small{font-weight:400;opacity:.65}
+.card .dt{border-top:1px solid rgba(0,0,0,.15);margin-top:12px}.card .dt:last-of-type{border-bottom:1px solid rgba(0,0,0,.15)}
+.card .dt summary{cursor:pointer;padding:10px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}.card .dt summary::-webkit-details-marker{display:none}.card .dt summary::after{content:"+"}.card .dt[open] summary::after{content:"–"}
+.card .dt p{margin:0 0 8px;font-size:.9rem;line-height:1.45}.card .dt .tl2{padding-bottom:8px}

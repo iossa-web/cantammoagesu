@@ -61,7 +61,7 @@ def build():
 <meta property="og:title" content="{e(TXT['title'])}">
 <meta property="og:description" content="{e(TXT['desc'])}">
 <meta property="og:image" content="{SITE}/images/og.jpg">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#1a74b4">
 <link rel="icon" href="/images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

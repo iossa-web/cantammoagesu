@@ -93,13 +93,17 @@ TAGS = {"misteri":"maria","madre":"maria","ave-maria":"maria","montesanto":"mari
  "ti-faro":"matrimonio","famiglia":"matrimonio","breve-istante":"matrimonio","libano":"matrimonio","rallegrati":"musical","mshalem-musical":"musical",
  "liberi":"eucaristia","gesu-mio":"eucaristia",
  "andate":"animazione","salto":"animazione"}
+VIDS = {
+ "rallegrati": [("KEeEL4dSito","Voce di uno"),("pd_WPPrkkUs","Rallégrati, piena di grazia"),("e-DbdUGn6FE","Benedetta tu fra le donne"),("peR-UaLDdVM","Lo chiamerai Gesù"),("6w4alEEML_g","Ho fede in Dio, ho fede in te"),("DuHlHrsZVzo","E tu Betlemme"),("prdLz5d95GI","Vi annuncio una grande gioia"),("lfQ_dE5C8OE","Nella grotta"),("58DSOKy5wv4","Andiamo a Betlemme"),("Rekex9EW0kU","Il Bambino Gesù"),("T8naG51UH1U","Abbà è con me (bonus track)")],
+ "mshalem-musical": [("E-30WHc-n80","Via Crucis vivente completa")],
+}
 SP = "https://open.spotify.com/album/"
 def links(r):
     id, title, date, kind, sp, ak, yt, views, se, pre = r
     out = []
     if sp: out.append(("SPOTIFY", SP + sp))
     if id == "davide": out.append(("SPOTIFY (ES)", SP + "3K2rDvAJIcWNVTk7bTQWti"))
-    if yt: out.append(("YOUTUBE", "https://www.youtube.com/watch?v=" + yt))
+    if yt and id not in VIDS: out.append(("YOUTUBE", "https://www.youtube.com/watch?v=" + yt))
     if ak: out.append(("APPLE MUSIC", APPLE[ak]))
     if id == "davide": out.append(("APPLE MUSIC (ES)", APPLE["Al Hijo de David"]))
     return out
@@ -107,7 +111,7 @@ RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
     RELEASES.append(dict(id=r[0], img=r[0], title=r[1], date=r[2], kind=r[3], by=n.get("by", "Cantàmmo a Gesù!"), note=n.get("note", ""),
-        tracks=n.get("tracks", []), links=links(r), tags=TAGS.get(r[0], "").split(), views=r[7] or 0, season=r[8]))
+        tracks=n.get("tracks", []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split(), views=r[7] or 0, season=r[8]))
 RELEASES.sort(key=lambda r: r["date"], reverse=True)
 
 def social(key, label):
@@ -122,8 +126,11 @@ def build():
     def dlg(r):
         tl = ("<ol>"+"".join(f"<li>{e(t)}</li>" for t in r["tracks"])+"</ol>") if r["tracks"] else ""
         note = f"<p>{e(r['note'])}</p>" if r["note"] else ""
+        vids = ""
+        if r["videos"]:
+            vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{e(t)}</span></a>' for v, t in r["videos"]) + "</div>"
         btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}<p class="btns">{btns}</p></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),

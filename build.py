@@ -107,7 +107,7 @@ def links(r):
     if ak: out.append(("APPLE MUSIC", APPLE[ak]))
     if id == "davide": out.append(("APPLE MUSIC (ES)", APPLE["Al Hijo de David"]))
     return out
-PAYPAL_URL = ""  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.
+PAYPAL_URL = "https://www.paypal.me/angeloiossa"  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.
 DONA = dict(
   it=("SOSTIENI IL LAVORO", "Testi, partiture e basi musicali sono e saranno scaricabili gratuitamente, man mano che il catalogo viene organizzato. Se vuoi, puoi contribuire liberamente al lavoro editoriale, che continua ancora oggi.", "DONA CON PAYPAL"),
   en=("SUPPORT THE WORK", "Lyrics, scores and backing tracks are and will be free to download, as the catalog gets organized. If you wish, you can freely contribute to the editorial work, which is still ongoing today.", "DONATE WITH PAYPAL"),

@@ -120,7 +120,6 @@ SCORES = {
  "libano": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
  "a-fede": [("TESTO E ACCORDI", "/scores/a-fede-e-maria-testo-accordi.pdf")],
  "ammore": [("TESTO E ACCORDI", "/scores/ammore-testo-accordi.pdf"), ("ACCORDI SEMPLIFICATI", "/scores/ammore-accordi-semplificati.pdf")],
- "rallegrati": [("TESTI E ACCORDI SEMPLIFICATI", "/scores/rallegrati-presepe-vivente-testi-accordi-semplificati.pdf")],
  "dio-sei-qui": [("TESTO E ACCORDI", "/scores/dio-sei-qui-testo-accordi.pdf")],
  "andate": [("TESTO E ACCORDI", "/scores/andate-in-tutto-il-mondo-testo-accordi.pdf")],
  "cantammo": [("TESTO E ACCORDI", "/scores/cantammo-a-gesu-testo-accordi.pdf")],

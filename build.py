@@ -74,6 +74,13 @@ NOTES = {
  "madre": dict(by="Iossa"),
  "davide": dict(by="Iossa, Vivencias Música", note="Canto d'ingresso o di processione per la Domenica delle Palme, in italiano e in spagnolo."),
 }
+TAGN = dict(maria="Maria", liturgia="Liturgia", famiglia="Matrimonio e famiglia", santi="Santi", eucaristia="Eucaristia e comunione", animazione="Animazione")
+TAGS = {"misteri":"maria","madre":"maria","ave-maria":"maria","montesanto":"maria","a-fede":"maria",
+ "sacro-manto":"santi","canto-santi":"santi","via-amor":"santi","san-giuse":"santi",
+ "davide":"liturgia","alleluia":"liturgia","alleluia-messa":"liturgia",
+ "ti-faro":"famiglia","famiglia":"famiglia","breve-istante":"famiglia","rallegrati":"famiglia",
+ "liberi":"eucaristia","gesu-mio":"eucaristia",
+ "andate":"animazione","salto":"animazione"}
 SP = "https://open.spotify.com/album/"
 def links(r):
     id, title, date, kind, sp, ak, yt, views, se, pre = r
@@ -88,7 +95,7 @@ RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
     RELEASES.append(dict(id=r[0], img=r[0], title=r[1], date=r[2], kind=r[3], by=n.get("by", "Cantàmmo a Gesù!"), note=n.get("note", ""),
-        tracks=n.get("tracks", []), links=links(r), views=r[7] or 0, season=r[8]))
+        tracks=n.get("tracks", []), links=links(r), tags=TAGS.get(r[0], "").split(), views=r[7] or 0, season=r[8]))
 RELEASES.sort(key=lambda r: r["date"], reverse=True)
 
 def social(key, label):
@@ -96,7 +103,7 @@ def social(key, label):
 
 def build():
     def cover(r):
-        return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" aria-label="{e(r["title"])}">'
+        return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" data-tags="{' '.join(r['tags'])}" aria-label="{e(r["title"])}">'
                 f'<img src="/images/covers/{r["img"]}.webp" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{e(S[r["season"]])}</span></button>')
     reel_html = "".join(cover(r) for r in RELEASES[:5])
     grid_html = "".join(cover(r) for r in RELEASES)
@@ -104,7 +111,7 @@ def build():
         tl = ("<ol>"+"".join(f"<li>{e(t)}</li>" for t in r["tracks"])+"</ol>") if r["tracks"] else ""
         note = f"<p>{e(r['note'])}</p>" if r["note"] else ""
         btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p>{note}{tl}<p class="btns">{btns}</p></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}<p class="btns">{btns}</p></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto", None),
@@ -154,6 +161,7 @@ def build():
 <p class="more"><button id="more" aria-expanded="false" aria-controls="disco">VEDI DISCOGRAFIA COMPLETA</button></p>
 <div id="disco" hidden>
 <p class="sorts" role="group" aria-label="Ordina"><button data-s="date" aria-pressed="true">PIÙ RECENTI</button><button data-s="title" aria-pressed="false">A–Z</button><button data-s="pop" aria-pressed="false">PIÙ ASCOLTATE</button><button data-s="season" aria-pressed="false">TEMPO LITURGICO</button></p>
+<p class="filters" id="filters" role="group" aria-label="Filtra per tema"><button data-f="" aria-pressed="true">TUTTI</button>{"".join(f'<button data-f="{k}" aria-pressed="false">{e(v.upper())}</button>' for k, v in TAGN.items())}</p>
 <div class="grid" id="grid" data-sort="date">{grid_html}</div>
 </div>
 </section>
@@ -181,7 +189,7 @@ def build():
 </section>
 </main>
 <footer><p>© 2026 Cantàmmo a Gesù! Musica Cattolica Napoli</p></footer>
-<script>(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=o?"NASCONDI DISCOGRAFIA":"VEDI DISCOGRAFIA COMPLETA"}});var cs=[].slice.call(g.children);d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
+<script>(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=o?"NASCONDI DISCOGRAFIA":"VEDI DISCOGRAFIA COMPLETA"}});var cs=[].slice.call(g.children);document.getElementById("filters").addEventListener("click",function(ev){{var f=ev.target.dataset&&ev.target.dataset.f;if(f===undefined)return;this.querySelectorAll("button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.f===f)}});cs.forEach(function(c){{c.hidden=f!==""&&(" "+c.dataset.tags+" ").indexOf(" "+f+" ")<0}})}});d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
 </body>
 </html>
 """

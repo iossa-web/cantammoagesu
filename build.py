@@ -97,7 +97,7 @@ def build():
     def place(n, addr, note, ig):
         q = urllib.parse.quote_plus(addr)
         extra = f'<span class="pn">{e(note)}</span>' if note else ""
-        igl = f' · <a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
+        igl = f'<a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
         return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{e(TXT["maps"])} ↗</a>{igl}</li>'
     places_html = "".join(place(*x) for x in PLACES)
     page = f"""<!doctype html>

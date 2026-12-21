@@ -157,6 +157,13 @@ def build():
       es=["Los orígenes","Lengua y dialecto","Los cantos y quienes los escriben","Los musicales","M' Shalem","La discografía","Rave 4 Christ","En escena","Luce di speranza"])
     SLINK = dict(it="Iossa e Madre del Canto Nuovo sono realtà inseparabili, per storia e per lavoro.", en="Iossa and Madre del Canto Nuovo are inseparable, in history and in work.", es="Iossa y Madre del Canto Nuovo son realidades inseparables, por historia y por trabajo.")
     story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<details><summary>{e(SLAB[l][k])}</summary><p>{e(t)}</p></details>" for k, t in enumerate(TXT["story"][l])) + f'<p class="sl">{e(SLINK[l])}</p><p class="sl2"><a class="btn" href="https://iossa.me" target="_blank" rel="noopener">iossa.me</a> <a class="btn" href="https://madredelcantonuovo.musica.ar" target="_blank" rel="noopener">madredelcantonuovo.musica.ar</a></p></div>' for l in ("it","en","es"))
+    MENU = [("uscite", ("Ultime uscite","Latest releases","Últimos lanzamientos")),
+            ("disco", ("Discografia completa","Full discography","Discografía completa")),
+            ("storia", ("La nostra storia","Our story","Nuestra historia")),
+            ("instagram", ("Instagram","Instagram","Instagram"))]
+    if PAYPAL_URL: MENU.append(("sostieni", ("Sostieni il lavoro","Support the work","Apoyá el trabajo")))
+    MENU.append(("dove-trovarci", ("Dove trovarci","Where to find us","Dónde encontrarnos")))
+    menu_html = "".join(f'<a href="#{i}" data-t="{i}">' + "".join(f'<span class="tl" lang="{l}">{e(t[k])}</span>' for k, l in enumerate(("it","en","es"))) + '</a>' for i, t in MENU)
     dona_html = ""
     if PAYPAL_URL:
         dona_html = '<section class="dona" id="sostieni">' + "".join(f'<div class="tl" lang="{l}"><h2>{e(DONA[l][0])}</h2><p>{e(DONA[l][1])}</p><p><a class="btn" href="{e(PAYPAL_URL)}" target="_blank" rel="noopener">{e(DONA[l][2])}</a></p><p class="note">{e(DONA_NOTE[l])}</p></div>' for l in ("it","en","es")) + "</section>"
@@ -182,7 +189,8 @@ def build():
 </head>
 <body>
 <header class="top"><a class="brand" href="#top" aria-label="Cantàmmo a Gesù!">Cantàmmo a Gesù!</a>
-<a class="pill" href="{L['mail']}">{e(TXT['contact'])}</a></header>
+<a class="pill" href="{L['mail']}">{e(TXT['contact'])}</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
+<nav class="menu" id="menu" hidden>{menu_html}</nav>
 <main id="top">
 <section class="hero">
 <h1 class="sr">{e(TXT['title'])}</h1>
@@ -203,7 +211,7 @@ def build():
 </section>
 {dialogs_html}
 <section class="story" id="storia">{story_html}</section>
-<section class="ig">
+<section class="ig" id="instagram">
 <h2>{e(TXT['ig'])}</h2>
 <div class="ig-box">{IG_EMBED}</div>
 </section>
@@ -226,7 +234,7 @@ def build():
 </section>
 </main>
 <footer><p>© 2026 Cantàmmo a Gesù! Musica Cattolica Napoli</p></footer>
-<script>(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=o?"NASCONDI DISCOGRAFIA":"VEDI DISCOGRAFIA COMPLETA"}});var cs=[].slice.call(g.children);document.getElementById("filters").addEventListener("click",function(ev){{var f=ev.target.dataset&&ev.target.dataset.f;if(f===undefined)return;this.querySelectorAll("button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.f===f)}});cs.forEach(function(c){{c.hidden=f!==""&&(" "+c.dataset.tags+" ").indexOf(" "+f+" ")<0}})}});d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
+<script>(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");var bg=document.getElementById("burger"),mn=document.getElementById("menu");function cl(){{mn.hidden=true;bg.setAttribute("aria-expanded","false")}}bg.addEventListener("click",function(){{var o=mn.hidden;mn.hidden=!o;bg.setAttribute("aria-expanded",o)}});mn.addEventListener("click",function(ev){{var a=ev.target.closest("a");if(!a)return;cl();if(a.dataset.t==="disco"){{ev.preventDefault();if(d.hidden)m.click();setTimeout(function(){{d.scrollIntoView({{behavior:"smooth"}})}},50)}}}});document.addEventListener("keydown",function(ev){{if(ev.key==="Escape")cl()}});m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=o?"NASCONDI DISCOGRAFIA":"VEDI DISCOGRAFIA COMPLETA"}});var cs=[].slice.call(g.children);document.getElementById("filters").addEventListener("click",function(ev){{var f=ev.target.dataset&&ev.target.dataset.f;if(f===undefined)return;this.querySelectorAll("button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.f===f)}});cs.forEach(function(c){{c.hidden=f!==""&&(" "+c.dataset.tags+" ").indexOf(" "+f+" ")<0}})}});d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
 </body>
 </html>
 """

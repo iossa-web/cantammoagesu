@@ -87,3 +87,11 @@ dialog[open] .card{animation:flip .45s ease}
 .story details p{margin:0 0 18px}
 .story .sl{margin:28px 0 12px}.story .sl2{display:flex;flex-wrap:wrap;gap:10px}
 .story .sl2 .btn{display:inline-block;padding:12px 18px;border:2px solid var(--navy);border-radius:999px;color:var(--navy);background:transparent;text-decoration:none;font-weight:700;letter-spacing:.04em;font-size:.85rem}
+.top{gap:10px}.top .brand{margin-right:auto}
+.burger{width:44px;height:44px;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;color:var(--fg)}
+.burger span{display:block;width:22px;height:2px;background:currentColor;border-radius:2px}
+.menu{position:fixed;z-index:6;top:64px;right:12px;left:12px;max-width:340px;margin-left:auto;background:#fff;color:var(--navy);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:6px 0;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu a{padding:14px 20px;text-decoration:none;color:inherit;font:700 .9rem/1.2 var(--sans);letter-spacing:.06em;text-transform:uppercase}
+.menu a+a{border-top:1px solid rgba(0,0,0,.1)}
+html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-top:70px}

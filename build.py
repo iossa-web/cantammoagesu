@@ -95,6 +95,7 @@ TAGS = {"misteri":"maria","madre":"maria","ave-maria":"maria","montesanto":"mari
  "liberi":"eucaristia","gesu-mio":"eucaristia",
  "andate":"animazione","salto":"animazione"}
 VIDS = {
+ "porta": [('S78HjUex-qY', "M' Shalem"), ('6hxuDrUh5L0', "Ammore è 'o nomme tuojo"), ('x1wus3K0PJo', 'Alleluia (Loda il Signore)'), ('IUDfID7Fo1k', 'Vieni dal Libano'), ('W9SuOVVnLKk', 'Per un breve istante'), ('5oFt0A9xiZU', "Tu sei l'Eternità"), ('Rbin5MBdvvw', 'La mia famiglia'), ('MLucWv5b4DY', 'Ti farò mia sposa'), ('OxN5lC7NokY', 'Shalom Lakh Miryam (Ave Maria in ebraico)'), ('XpItlgSVedE', 'Montesanto'), ('PzytNKQl23M', 'Figlio di Re'), ('kVxHPcooO5U', 'Liberi'), ('21PCAyawGr0', 'Vai, vai'), ('MsniiDPZLNE', 'Il Bambino Gesù'), ('QH1LzIJsO3U', 'Cantàmmo a Gesù'), ('xo7kr1sVo5A', "'A Fede 'e Maria")],
  "rallegrati": [("KEeEL4dSito","Voce di uno"),("pd_WPPrkkUs","Rallégrati, piena di grazia"),("e-DbdUGn6FE","Benedetta tu fra le donne"),("peR-UaLDdVM","Lo chiamerai Gesù"),("6w4alEEML_g","Ho fede in Dio, ho fede in te"),("DuHlHrsZVzo","E tu Betlemme"),("prdLz5d95GI","Vi annuncio una grande gioia"),("lfQ_dE5C8OE","Nella grotta"),("58DSOKy5wv4","Andiamo a Betlemme"),("Rekex9EW0kU","Il Bambino Gesù"),("T8naG51UH1U","Abbà è con me (bonus track)")],
  "mshalem-musical": [("E-30WHc-n80","Via Crucis vivente completa")],
 }

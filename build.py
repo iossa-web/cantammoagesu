@@ -82,6 +82,7 @@ NOTES = {
  "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni già uscite, per pregare i 20 misteri del Rosario con un brano specifico.",
   tracks=["Rallégrati, piena di grazia","Benedetta tu fra le donne","Il Bambino Gesù","Madre del Canto Nuovo","Abbà è con me","Figlio di Re","Per un breve istante","Vieni e vedi","Tu Sei L'Eternità","Gesù Mio (Comunione Spirituale)","Getsemani","Anima Christi","O Rex Iudaeorum","M' Shalem - Musical Version","Tutto è Compiuto","Gesù è vivo!","La Via Dell'Amor","Soffia Forte","Vieni dal libano","Montesanto"]),
  "te-la-gloria": dict(by="Dylan, Iossa, Antonio Agata", note="Canto nato ispirandosi ad Apocalisse 4, dove tutto il cielo proclama la grandezza, la santità e la gloria di Dio. Scritto e prodotto da Dylan Varriale."),
+ "ardsc": dict(by="Dylan, Antonio Agata"),
  "sacro-manto": dict(by="Iossa", note="Canto nato pregando il Sacro Manto di San Giuseppe."),
  "madre": dict(by="Iossa"),
  "davide": dict(by="Iossa, Vivencias Música", note="Canto d'ingresso o di processione per la Domenica delle Palme, in italiano e in spagnolo."),
@@ -112,6 +113,8 @@ DONA = dict(
   it=("SOSTIENI IL LAVORO", "Testi, partiture e basi musicali sono e saranno scaricabili gratuitamente, man mano che il catalogo viene organizzato. Se vuoi, puoi contribuire liberamente al lavoro editoriale, che continua ancora oggi.", "DONA CON PAYPAL"),
   en=("SUPPORT THE WORK", "Lyrics, scores and backing tracks are and will be free to download, as the catalog gets organized. If you wish, you can freely contribute to the editorial work, which is still ongoing today.", "DONATE WITH PAYPAL"),
   es=("APOYÁ EL TRABAJO", "Letras, partituras y bases musicales son y serán de descarga gratuita, a medida que se organice el catálogo. Si querés, podés contribuir libremente con el trabajo editorial, que continúa hoy.", "DONAR CON PAYPAL"))
+REMOTE = {"ardsc": "https://i.scdn.co/image/ab67616d00001e029a296be6b84f855d20d08a85"}
+def cov(i): return REMOTE.get(i) or f"/images/covers/{i}.webp"
 RELEASES = []
 for r in R:
     n = NOTES.get(r[0], {})
@@ -125,7 +128,7 @@ def social(key, label):
 def build():
     def cover(r):
         return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" data-tags="{' '.join(r['tags'])}" aria-label="{e(r["title"])}">'
-                f'<img src="/images/covers/{r["img"]}.webp" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{e(S[r["season"]])}</span></button>')
+                f'<img src="{cov(r["img"])}" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{e(S[r["season"]])}</span></button>')
     reel_html = "".join(cover(r) for r in RELEASES[:5])
     grid_html = "".join(cover(r) for r in RELEASES)
     def dlg(r):
@@ -135,7 +138,7 @@ def build():
         if r["videos"]:
             vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{e(t)}</span></a>' for v, t in r["videos"]) + "</div>"
         btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="/images/covers/{r["img"]}.webp" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"])}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),

@@ -2,6 +2,7 @@
 S = ["Avvento e Natale","Quaresima","San Giuseppe","Settimana Santa","Pasqua","Pentecoste","Tempo Ordinario"]
 # (id, titolo, data, tipo, spotify_id, chiave Apple, youtube_id, views, stagione, prefisso artwork)
 R = [
+("ardsc","ARDSC (Mi Dios es fiel)","2025-08-07","Singolo","3P7fSqOg7Zed5sITJM2e8l",None,"p9-o_Xzhdcw",3236,6,None),
 ("misteri","I Misteri del Rosario","2026-10-07","Album","2nr1DRO8OEaXDQRGaAc3y5","I Misteri Del Rosario",None,None,6,"eb0cb29d"),
 ("te-la-gloria","A Te la gloria","2026-05-31","Singolo","64pcTXtF1anmg97TZu81p2","A Te la gloria","EcheDRrqMy8",10704,6,"40019a68"),
 ("sacro-manto","Il Sacro Manto","2026-05-29","Singolo","4Elmx1ulHBhzgn6GC6KcqN","Il Sacro Manto","W_xNmoprPys",5008,2,"a84448b8"),

@@ -1,3 +1,4 @@
+import urllib.parse
 #!/usr/bin/env python3
 """Genera index.html. Solo libreria standard. Uso: python3 build.py"""
 import html, pathlib, urllib.parse
@@ -77,6 +78,8 @@ IG_EMBED = (
 )
 
 from releases import R, S
+from icons import ICONS
+SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items()) + "</svg>"
 APPLE = dict(l.rstrip("\n").split("|") for l in open(ROOT/"apple.txt", encoding="utf-8"))
 NOTES = {
  "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni già uscite, per pregare i 20 misteri del Rosario con un brano specifico.",
@@ -116,12 +119,13 @@ SCORE_NOTE = dict(it="Qui trovi anche accordi e spartiti: apri un brano e scaric
 def links(r):
     id, title, date, kind, sp, ak, yt, views, se, pre = r
     out = []
-    if sp: out.append(("SPOTIFY", SP + sp))
-    if id == "davide": out.append(("SPOTIFY (ES)", SP + "3K2rDvAJIcWNVTk7bTQWti"))
-    if yt and id not in VIDS: out.append(("YOUTUBE", "https://www.youtube.com/watch?v=" + yt))
-    if ak: out.append(("APPLE MUSIC", APPLE[ak]))
-    if id == "davide": out.append(("APPLE MUSIC (ES)", APPLE["Al Hijo de David"]))
-    out += SCORES.get(id, [])
+    if sp: out.append(("sp", "Spotify", SP + sp))
+    if id == "davide": out.append(("sp", "Spotify (ES)", SP + "3K2rDvAJIcWNVTk7bTQWti"))
+    if yt and id not in VIDS: out.append(("yt", "YouTube", "https://www.youtube.com/watch?v=" + yt))
+    if ak: out.append(("ap", "Apple Music", APPLE[ak]))
+    if id == "davide": out.append(("ap", "Apple Music (ES)", APPLE["Al Hijo de David"]))
+    out.append(("am", "Amazon Music", "https://music.amazon.com/search/" + urllib.parse.quote(title.split(" · ")[0] + " Cantàmmo a Gesù")))
+    out += [("file", l, u) for l, u in SCORES.get(id, [])]
     return out
 PAYPAL_URL = "https://www.paypal.me/angeloiossa"  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.
 DONA = dict(
@@ -153,8 +157,14 @@ def build():
         vids = ""
         if r["videos"]:
             vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{e(t)}</span></a>' for v, t in r["videos"]) + "</div>"
-        btns = "".join(f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(l)} ↗</a>' for l, u in r["links"])
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{vids}<p class="btns">{btns}</p></div></div></dialog>'
+        def _b(k, l, u):
+            if k == "file": return f'<a class="rb" href="{e(u)}" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{e(l)}</a>'
+            es = ' <small>ES</small>' if l.endswith("(ES)") else ""
+            return f'<a class="sb sb-{k}" href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(l)}" title="{e(l)}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{k}"/></svg>{es}</a>'
+        sb = "".join(_b(*x) for x in r["links"] if x[0] != "file")
+        fb = "".join(_b(*x) for x in r["links"] if x[0] == "file")
+        btns = f'<div class="streams">{sb}</div>' + (f'<div class="res">{fb}</div>' if fb else "")
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{vids}<div class="btns">{btns}</div></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),
@@ -201,7 +211,7 @@ def build():
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,800;1,300;1,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head>
-<body>
+<body>{SPRITE}
 <header class="top"><a class="brand" href="#top" aria-label="Cantàmmo a Gesù!">Cantàmmo a Gesù!</a>
 <a class="pill" href="{L['mail']}">{e(TXT['contact'])}</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
 <nav class="menu" id="menu" hidden>{menu_html}</nav>

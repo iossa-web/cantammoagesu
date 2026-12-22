@@ -182,7 +182,10 @@ SCORES["misteri"] = [_BAM] + _FDR + [_TFS, ("VIENI E VEDI · TESTO E ACCORDI", _
     ("GESÙ MIO · TESTO E ACCORDI", _P("gesu-mio-testo-accordi")), ("GESÙ MIO · SPARTITO", _P("gesu-mio-spartito")),
     ("GESÙ È VIVO! · TESTO E ACCORDI", _P("gesu-e-vivo-testo-accordi")),
     ("LA VIA DELL'AMOR · TESTO E ACCORDI", _P("la-via-dellamor-testo-accordi")), ("LA VIA DELL'AMOR · SPARTITO", _P("la-via-dellamor-spartito")),
-    ("SOFFIA FORTE · TESTO E ACCORDI", _P("soffia-forte-testo-accordi")), _MON]
+    ("SOFFIA FORTE · TESTO E ACCORDI", _P("soffia-forte-testo-accordi")), _MON,
+    ("M' SHALEM · TESTO E ACCORDI", _P("mshalem-testo-accordi")), ("M' SHALEM · PARTITURA PIANO E VOCE", _P("mshalem-partitura-piano-voce"))]
+SCORES["mshalem-musical"] = [("M' SHALEM · TESTO E ACCORDI", _P("mshalem-testo-accordi")), ("M' SHALEM · PARTITURA PIANO E VOCE", _P("mshalem-partitura-piano-voce")),
+    ("LA FEDE DI MARIA · TESTO E ACCORDI", _P("la-fede-di-maria-testo-accordi"))]
 SCORES["porta"] = [("AMMORE È 'O NOMME TUOJO · TESTO E ACCORDI", _P("ammore-testo-accordi")), ("AMMORE È 'O NOMME TUOJO · ACCORDI SEMPLIFICATI", _P("ammore-accordi-semplificati")),
     _TFS] + _ETE + [_MON] + _FDR + [("LIBERI · TESTO E ACCORDI", _P("liberi-testo-accordi")), _BAM,
     ("CANTÀMMO A GESÙ · TESTO E ACCORDI", _P("cantammo-a-gesu-demo-testo-accordi")),

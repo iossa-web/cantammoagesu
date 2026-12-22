@@ -127,7 +127,7 @@ SP = "https://open.spotify.com/album/"
 SCORES = {
  "dime-palabra": [("ACORDES (ES)", "/scores/dime-solo-una-palabra-acordes.pdf")],
  "davide": [("TESTO E ACCORDI (IT)", "/scores/al-figlio-di-davide-testo-accordi.pdf"), ("LETRA Y ACORDES (ES)", "/scores/al-hijo-de-david-letra-acordes.pdf")],
- "figlio-di-re": [("PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
+ "figlio-di-re": [("FIGLIO DI RE · TESTO E ACCORDI", "/scores/figlio-di-re-testo-accordi.pdf"), ("FIGLIO DI RE · PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf"), ("LA FEDE DI MARIA · TESTO E ACCORDI", "/scores/la-fede-di-maria-testo-accordi.pdf")],
  "mshalem": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
  "mshalem-acustica": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
  "mshalem-en": [("LYRICS AND CHORDS (EN)", "/scores/mshalem-fulfilled-in-you-lyrics-chords.pdf")],
@@ -160,7 +160,7 @@ SCORES = {
   ("SPEZZA LE CATENE · TESTO E ACCORDI", "/scores/spezza-le-catene-testo-accordi.pdf"),
   ("MI CONSOLA IL MIO SIGNOR · TESTO E ACCORDI", "/scores/mi-consola-il-mio-signor-testo-accordi.pdf"),
   ("PAPÀ · TESTO E ACCORDI", "/scores/papa-testo-accordi.pdf")],
- "salto": [("'A GENTE 'E DIO · TESTO E ACCORDI", "/scores/a-gente-e-dio-testo-accordi.pdf"), ("VIENI SIGNOR GESÙ · LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf"), ("VIENI E VEDI · TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf")],
+ "salto": [("'A GENTE 'E DIO · TESTO E ACCORDI", "/scores/a-gente-e-dio-testo-accordi.pdf"), ("VIENI SIGNOR GESÙ · LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf"), ("VIENI E VEDI · TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf"), ("FIGLIO DI RE · TESTO E ACCORDI", "/scores/figlio-di-re-testo-accordi.pdf"), ("FIGLIO DI RE · PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
  "nasce": [("TESTO E ACCORDI", "/scores/nasce-in-me-gesu-testo-accordi.pdf")],
  "gesu-vivo": [("TESTO E ACCORDI", "/scores/gesu-e-vivo-testo-accordi.pdf")],
  "toccami": [("TESTO E ACCORDI", "/scores/toccami-tocame-senor-testo-accordi.pdf")],
@@ -171,6 +171,23 @@ SCORES = {
  "vieni-vedi": [("TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf")],
  "vieni-signor": [("LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf")],
 }
+
+_P = lambda n: "/scores/" + n + ".pdf"
+_TFS = ("TI FARÒ MIA SPOSA · TESTI E ACCORDI", _P("ti-faro-mia-sposa-album-testi-accordi"))
+_FDR = [("FIGLIO DI RE · TESTO E ACCORDI", _P("figlio-di-re-testo-accordi")), ("FIGLIO DI RE · PARTITURA COMPLETA", _P("figlio-di-re-partitura-completa"))]
+_ETE = [("TU SEI L'ETERNITÀ · TESTO E ACCORDI", _P("tu-sei-leternita-testo-accordi")), ("TU SEI L'ETERNITÀ · PARTE CORALE", _P("tu-sei-leternita-coro"))]
+_BAM = ("IL BAMBINO GESÙ · TESTO E ACCORDI", _P("il-bambino-gesu-testo-accordi"))
+_MON = ("MONTESANTO · TESTO E ACCORDI", _P("montesanto-testo-accordi"))
+SCORES["misteri"] = [_BAM] + _FDR + [_TFS, ("VIENI E VEDI · TESTO E ACCORDI", _P("vieni-e-vedi-testo-accordi"))] + _ETE + [
+    ("GESÙ MIO · TESTO E ACCORDI", _P("gesu-mio-testo-accordi")), ("GESÙ MIO · SPARTITO", _P("gesu-mio-spartito")),
+    ("GESÙ È VIVO! · TESTO E ACCORDI", _P("gesu-e-vivo-testo-accordi")),
+    ("LA VIA DELL'AMOR · TESTO E ACCORDI", _P("la-via-dellamor-testo-accordi")), ("LA VIA DELL'AMOR · SPARTITO", _P("la-via-dellamor-spartito")),
+    ("SOFFIA FORTE · TESTO E ACCORDI", _P("soffia-forte-testo-accordi")), _MON]
+SCORES["porta"] = [("AMMORE È 'O NOMME TUOJO · TESTO E ACCORDI", _P("ammore-testo-accordi")), ("AMMORE È 'O NOMME TUOJO · ACCORDI SEMPLIFICATI", _P("ammore-accordi-semplificati")),
+    _TFS] + _ETE + [_MON] + _FDR + [("LIBERI · TESTO E ACCORDI", _P("liberi-testo-accordi")), _BAM,
+    ("CANTÀMMO A GESÙ · TESTO E ACCORDI", _P("cantammo-a-gesu-demo-testo-accordi")),
+    ("M' SHALEM · TESTO E ACCORDI", _P("mshalem-testo-accordi")), ("M' SHALEM · PARTITURA PIANO E VOCE", _P("mshalem-partitura-piano-voce")),
+    ("'A FEDE 'E MARIA · TESTO E ACCORDI", _P("a-fede-e-maria-testo-accordi"))]
 SCORE_NOTE = dict(it="Qui trovi anche accordi e spartiti: apri un brano e scarica il PDF.", en="Chords and scores are here too: open a song and download the PDF.", es="Acá encontrás también acordes y partituras: abrí un tema y descargá el PDF.")
 def links(r):
     id, title, date, kind, sp, ak, yt, views, se, pre = r

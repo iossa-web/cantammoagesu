@@ -569,3 +569,28 @@ Señor, y sanado seré.
 Invocaré a Dios,
 que hace todo por mí,
 Señor.""")
+
+L["pescador de hombres"] = dict(src="Testo dalla descrizione YouTube di Iossa & Jonatan Narváez", text="""Tú, has venido a la orilla,
+no has buscado
+ni a sabios ni a ricos
+tan sólo quieres que yo te siga.
+
+Señor, me has mirado a los ojos,
+sonriendo, has dicho mi nombre,
+en la arena he dejado mi barca,
+junto a Ti, buscaré otro mar.
+
+Tú, sabes bien lo que tengo,
+en mi barca
+no hay oro ni espada,
+tan sólo redes y mi trabajo.
+
+Tú, necesitas mis manos,
+mi cansancio
+que a otros descanse,
+amor que quiera seguir amando.
+
+Tú, pescador de otros lagos,
+ansia eterna
+de hombres que esperan
+amigo bueno que así me llamas.""")

@@ -101,6 +101,7 @@ NOTES = {
  "dime-palabra": dict(by="Iossa & Jonatan Narváez"),
  "voce-maria": dict(by="Iossa & Jonatan Narváez"),
  "pescador": dict(by="Iossa & Jonatan Narváez"),
+ "mshalem-jonatan": dict(by="Iossa & Jonatan Narváez"),
  "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni per pregare i 20 misteri del Rosario con un brano specifico.",),
  "te-la-gloria": dict(by="Dylan, Iossa, Antonio Agata", note="Canto nato ispirandosi ad Apocalisse 4, dove tutto il cielo proclama la grandezza, la santità e la gloria di Dio. Scritto e prodotto da Dylan Varriale."),
  "ardsc": dict(by="Dylan, Antonio Agata"),

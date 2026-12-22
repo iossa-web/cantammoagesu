@@ -4,8 +4,9 @@
 
 DESC = {
  "dime-palabra": "Versione spagnola di un canto di Riccardo Sansone, ispirato a Mt 8,8. Progetto di Iossa con Jonatan Narváez, fuori dal catalogo di Cantàmmo a Gesù!.",
- "voce-maria": "Canto mariano di Paolo Bisonni e Roberta Torresi, nella versione di Iossa e Jonatan Narváez. Fuori dal catalogo di Cantàmmo a Gesù!.",
- "pescador": "Singolo di Iossa e Jonatan Narváez, uscito il 30 luglio 2026. Fuori dal catalogo di Cantàmmo a Gesù!.",
+ "voce-maria": "Canto mariano di Paolo Bisonni e Roberta Torresi, nella versione di Iossa e Jonatan Narváez.",
+ "pescador": "Un canto sulla chiamata di Gesù a seguirlo, lasciando la propria barca per essere strumento del suo amore. Iossa e Jonatan Narváez, uscito il 30 luglio 2026.",
+ "mshalem-jonatan": "Versione spagnola di M' Shalem (Todo se cumple en Ti) di Iossa e Jonatan Narváez, uscita il 6 marzo 2026.",
  "nasce": "Cover italiana di «God Is On The Move». Registrazione inedita, mai pubblicata ufficialmente, fatta prima che esistesse il nome Cantàmmo a Gesù! per il coro dei bimbi della parrocchia S. Maria di Montesanto. Disponibile solo su YouTube, dal 16 dicembre 2024.",
  "ardsc": "Singolo di Dylan e Antonio Agata, uscito il 7 agosto 2025.",
  "misteri": "Compilation di canzoni per pregare i 20 misteri del Rosario con un brano specifico.",
@@ -57,7 +58,7 @@ DESC = {
 
 # (titolo, [righe di intestazione opzionali prima del brano]) -> tracce in ordine
 TRACKS = {
- "dime-palabra": ["Dime solo una palabra"], "voce-maria": ["La Voce di Maria"], "pescador": ["Pescador de Hombres"],
+ "dime-palabra": ["Dime solo una palabra"], "voce-maria": ["La Voce di Maria"], "pescador": ["Pescador de Hombres"], "mshalem-jonatan": ["M' Shalem (Todo Se Cumple en Ti)"],
  "nasce": ["Nasce In Me Gesù (È Natale In Me)"],
  "misteri": [("Rallégrati, piena di grazia","Misteri della gioia"),("Benedetta tu fra le donne",None),("Il Bambino Gesù",None),("Madre del Canto Nuovo",None),("Abbà è con me",None),
    ("Figlio di Re","Misteri della luce"),("Per un breve istante",None),("Vieni e vedi",None),("Tu Sei L'Eternità",None),("Gesù Mio (Comunione Spirituale)",None),
@@ -105,6 +106,7 @@ CREDITS = {
  "dime-palabra": ["Compositore: Riccardo Sansone", "Testo spagnolo: Angelo Iossa", "Riprese: Julieta Oliva", "Mix e montaggio video: Jonatan Narváez", "Registrato al Seminario San Carlos Borromeo, Capitán Bermúdez, Santa Fe (Argentina)", "℗ CODIA"],
  "voce-maria": ["Compositori: Paolo Bisonni, Roberta Torresi", "Produzione: Angelo Iossa, Jonatan Narváez", "Riprese: Julieta Oliva", "Mix e montaggio video: Jonatan Narváez", "Registrato al Seminario San Carlo Borromeo, Capitán Bermúdez, Santa Fe (Argentina)", "℗ CODIA"],
  "pescador": ["℗ CODIA"],
+ "mshalem-jonatan": ["Melodia: Angelo Iossa", "Texto: Angelo Iossa, Francesco Diana, Valerio Zizolfi", "Adaptación al español: Angelo Iossa, Verónica Scarpa, Graciela Bertuccelli", "Cámaras: Julieta Oliva", "Mezcla y edición del video: Jonatan Narváez", "Grabado en el Seminario San Carlos Borromeo, Capitán Bermúdez, Santa Fe (Argentina)", "℗ CODIA"],
  "nasce": ["Testo e musica originali di «God Is On The Move»: Tony Wood, Cliff Williams, Ian Eskelin, Mikey Howard", "Adattamento in italiano: Angelo Iossa", "Produzione, mix e master: Angelo Iossa", "Chitarre acustiche ed elettriche: Stefano Formato", "Lyric video: Angelo Iossa"],
  "ardsc": ["Artisti: Dylan, Antonio Agata", "© 2025 DylanJAME"],
  "misteri": [

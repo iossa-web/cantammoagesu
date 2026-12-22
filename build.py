@@ -142,6 +142,7 @@ SCORES = {
  "liberi": [("TESTO E ACCORDI", "/scores/liberi-testo-accordi.pdf")],
  "montesanto": [("TESTO E ACCORDI", "/scores/montesanto-testo-accordi.pdf")],
  "san-giuse": [("TESTO E ACCORDI", "/scores/san-giuse-testo-accordi.pdf")],
+ "soffia": [("TESTO E ACCORDI (IT)", "/scores/soffia-forte-testo-accordi.pdf"), ("LETRA Y ACORDES (ES)", "/scores/sopla-fuerte-letras-acordes.pdf")],
  "cambia": [("LIBRETTO", "/scores/cambia-in-grazia-anche-il-dolore-libretto.pdf"),
   ("DALL'ETERNITÀ · TESTO E ACCORDI", "/scores/dalleternita-testo-accordi.pdf"),
   ("VOGLIO PERDERMI IN TE · TESTO E ACCORDI", "/scores/voglio-perdermi-in-te-testo-accordi.pdf"),

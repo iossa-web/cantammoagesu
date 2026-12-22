@@ -98,6 +98,9 @@ from icons import ICONS
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items()) + "</svg>"
 APPLE = dict(l.rstrip("\n").split("|") for l in open(ROOT/"apple.txt", encoding="utf-8"))
 NOTES = {
+ "dime-palabra": dict(by="Iossa & Jonatan Narváez"),
+ "voce-maria": dict(by="Iossa & Jonatan Narváez"),
+ "pescador": dict(by="Iossa & Jonatan Narváez"),
  "misteri": dict(by="Cantàmmo a Gesù!", note="Compilation di canzoni per pregare i 20 misteri del Rosario con un brano specifico.",),
  "te-la-gloria": dict(by="Dylan, Iossa, Antonio Agata", note="Canto nato ispirandosi ad Apocalisse 4, dove tutto il cielo proclama la grandezza, la santità e la gloria di Dio. Scritto e prodotto da Dylan Varriale."),
  "ardsc": dict(by="Dylan, Antonio Agata"),
@@ -120,6 +123,7 @@ VIDS = {
 }
 SP = "https://open.spotify.com/album/"
 SCORES = {
+ "dime-palabra": [("ACORDES (ES)", "/scores/dime-solo-una-palabra-acordes.pdf")],
  "davide": [("TESTO E ACCORDI (IT)", "/scores/al-figlio-di-davide-testo-accordi.pdf"), ("LETRA Y ACORDES (ES)", "/scores/al-hijo-de-david-letra-acordes.pdf")],
  "figlio-di-re": [("PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
  "mshalem": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
@@ -181,7 +185,8 @@ DONA = dict(
   it=("SOSTIENI IL LAVORO", "Testi, partiture e basi musicali sono e saranno scaricabili gratuitamente, man mano che il catalogo viene organizzato. Se vuoi, puoi contribuire liberamente al lavoro editoriale, che continua ancora oggi.", "DONA CON PAYPAL"),
   en=("SUPPORT THE WORK", "Lyrics, scores and backing tracks are and will be free to download, as the catalog gets organized. If you wish, you can freely contribute to the editorial work, which is still ongoing today.", "DONATE WITH PAYPAL"),
   es=("APOYÁ EL TRABAJO", "Letras, partituras y bases musicales son y serán de descarga gratuita, a medida que se organice el catálogo. Si querés, podés contribuir libremente con el trabajo editorial, que continúa hoy.", "DONAR CON PAYPAL"))
-REMOTE = {}
+REMOTE = {"dime-palabra": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/93/be/4f93be65-7cbc-64db-016a-153d03603bff/0.jpg/592x592bb.webp",
+ "pescador": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/be/d3/78/bed378ca-ad32-5502-0464-716e97b7d116/0.jpg/592x592bb.webp"}
 import json as _j
 LYJSON=_j.dumps(LY,ensure_ascii=False).replace("<","\\u003c")
 def cov(i): return REMOTE.get(i) or f"/images/covers/{i}.webp"

@@ -505,3 +505,67 @@ Tú que estás escuchando, quiero decirte que Dios es fiel
 No temas y confía en Él
 Dio è fedele, invocalo
 Non avere paura, Lui è con [?] sempre""")
+
+L["la voce di maria"] = dict(src="P. Bisonni, R. Torresi", text="""La voce di Maria
+Dentro l’anima mia
+Come un balsamo scende
+Sulle ferite e le porta via
+
+La voce di Maria
+Dolce melodia
+Che ci porta il cuore
+Sempre di più nel Cuore di Gesù
+
+Le mani di Maria
+Sopra l’anima mia
+Santa benedizione
+La Sua protezione
+Per la vita mia
+
+La voce di Maria
+Le mani di Maria
+Il Suo sorriso dolce
+Che ci fa cantare
+Sei la Mamma mia
+
+Gli occhi di Maria
+Dentro l’anima mia
+Scavano dritto nel cuore
+Sciogliendo il gelo
+E se lo porta via
+
+L’amore di Maria
+Dolce poesia
+Che sussurra al cuore
+Sempre di più il Nome di Gesù
+
+Lo sguardo di Maria
+Dentro l’anima mia
+La Sua tenerezza
+Splendida Bellezza
+Immensità armonia
+
+La voce di Maria
+Lo sguardo di Maria
+Il Suo sorriso dolce
+Che mi fa cantare
+Sei la Mamma mia""")
+
+L["dime solo una palabra"] = dict(src="R. Sansone · texto en español A. Iossa", text="""Dime solo una palabra,
+solo una bastará.
+Solo tú eres Santo,
+solo tú eres digno,
+confío en ti en todo tiempo.
+
+Jesús, tú eres mi esperanza,
+no temeré.
+Tu gracia ya me basta, Señor, mi fuerza;
+por ti cantaré.
+Por tu amor, en tu presencia
+exultaré.
+Dime solo una palabra,
+Señor, y sanado seré.
+
+Invocaré a Dios,
+que hace todo por mí,
+Señor.""")

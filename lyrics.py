@@ -411,3 +411,31 @@ Che la tua fiamma bruci il mio cuore
 Io voglio fondermi in te [x4]
 Tu fornace ardente, fondimi in te [R]
 """)
+
+L["tócame señor"] = dict(src="D. Varriale", text="""Necesito de Ti
+Necesito tu amor mi Jesús
+Necesito de Ti
+Tu mano santa extiende sobre mi y
+
+Tócame, Tócame, Tócame Señor
+Tócame, Tócame, Tócame Señor
+
+Se que estas junto a mi
+Tu eres paz de mi alma Jesús
+Sana mi corazón
+Con tu sangre Señor
+
+Tócame, Tócame, Tócame Señor
+Tócame, Tócame, Tócame Señor
+
+[Instrumental]
+
+Tócame, Tócame, Tócame Señor
+Tócame, Tócame, Tócame Señor
+
+[Coda]
+Tócame Tócame Tócame Tócame
+(Oooh Señor Señor Seño - or) [Coro]
+Señor, Señor, mi Señor
+(Tócame Tócame mi Señor) [Coro]
+""")

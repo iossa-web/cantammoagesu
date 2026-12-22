@@ -35,7 +35,7 @@ function modal(href){var o=el("div","ldov");o.setAttribute("role","dialog");o.se
  '<input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">'+
  '<label class="chk"><input name="consent" type="checkbox" required><span>'+t.cons+'</span></label>'+
  '<p class="lderr" hidden></p><button type="submit" class="ldgo">'+t.go+'</button><button type="button" class="ldskip">'+t.skip+'</button></form>';
- document.body.appendChild(o);var f=o.querySelector("form"),er=o.querySelector(".lderr");f.nome.focus();
+ (document.querySelector("dialog[open]")||document.body).appendChild(o);var f=o.querySelector("form"),er=o.querySelector(".lderr");f.nome.focus();
  function done(v){set("cag_lead",v);o.remove();download(href)}
  o.querySelector(".ldskip").onclick=function(){done("skip")};
  o.addEventListener("click",function(ev){if(ev.target===o)o.remove()});

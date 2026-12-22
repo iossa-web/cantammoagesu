@@ -325,7 +325,7 @@ Colui che era, che è e che viene,
 l’Alfa e l’Omega, l’Onnipotente Gesù.
 """)
 
-L["tu sei prezioso ai miei occhi"] = dict(src="Dylan Varriale", text="""Tu sei prezioso ai miei occhi
+L["tu sei prezioso ai miei occhi"] = dict(src="Dylan Varriale · ispirato a Is 43,1-4", text="""Tu sei prezioso ai miei occhi
 Tu sei degno di stima
 
 Non temere perché, io sono con te
@@ -360,7 +360,6 @@ Di Noi
 L["padre nostro"] = dict(src="Testo liturgico", text="""Padre Nostro
 Che Sei Nei Cieli
 """)
-ALIAS["tu sei prezioso ai miei occhi (worship version)"] = "tu sei prezioso ai miei occhi"
 
 L["padre nostro"] = dict(src="Testo liturgico", text="""Padre nostro, che sei nei cieli,
 sia santificato il tuo nome,
@@ -384,4 +383,9 @@ abbi pietà di noi.
 Agnello di Dio,
 che togli i peccati del mondo,
 dona a noi la pace.
+""")
+
+L["tu sei prezioso ai miei occhi (worship version)"] = dict(src="Dylan Varriale · ispirato a Is 43,1-4", text="""Tu sei prezioso ai miei occhi
+Tu sei degno di stima
+E io ti amo
 """)

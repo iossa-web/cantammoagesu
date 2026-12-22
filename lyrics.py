@@ -156,3 +156,59 @@ ALIAS["la fede di maria"]="la fede di maria (musical version)"
 
 L["ave maria"]=dict(src="Iossa",text="Ave Maria\nPiena di Grazia\nIl Signore è con te\nSei benedetta\nTu fra le donne\nE benedetto è il frutto del tuo grembo Gesù\n\nSanta Maria\nMadre di Dio\nPrega per noi\nNoi peccatori\nOra e nell'ora\nDella nostra morte\nAmen\nAmen\nAmen\nAmen\n\n[Si ripete due volte]")
 L["ave maria (bach-gounod)"]=dict(src="J. S. Bach, Charles Gounod; testo liturgico",text="Ave Maria\nGratia plena\nDominus tecum\nBenedicta tu in mulieribus\nEt benedictus fructus ventris tui Jesus\n\nSancta Maria\nMater Dei\nOra pro nobis peccatoribus\nNunc et in hora mortis nostrae\nAmen")
+
+L["nasce in me gesù"] = dict(src="Tony Wood, Cliff Williams, Ian Eskelin, Mikey Howard; adattamento di Angelo Iossa", text="""Ogni volta che il mio cuore
+Cerca la luce
+Ogni volta che al peccato
+Dico no
+Quando scelgo di servire
+I miei fratelli
+
+Io so Io so Io so che
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui Emmanuel
+La Parola in me
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui è il Dio con noi
+È Natale in me
+
+Ogni volta che in ginocchio
+Lodo col cuore
+E quando parlo
+Nella verità
+Quando prego
+Prima di ogni mia decisione
+
+Io so Io so Io so che
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui Emmanuel
+La Parola in me
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui è il Dio con noi
+È Natale in me
+
+La sua generazione
+Lo proclamerà
+E in tutte le nazioni
+Dio camminerà
+
+Ogni volta che mi arrendo
+E voglio gridare
+Eccomi Signore
+Adesso manda me
+
+Io so Io so Io so che
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui Emmanuel
+La Parola in me
+Nasce in me Gesù
+Sì Gesù Alleluia
+Lui è il Dio con noi
+È Natale in me
+""")
+ALIAS["nasce in me gesù (è natale in me)"] = "nasce in me gesù"

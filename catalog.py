@@ -3,6 +3,7 @@
 # Nessun dato inventato: dove non c'è informazione documentata il campo manca.
 
 DESC = {
+ "nasce": "Cover italiana di «God Is On The Move». Registrazione inedita, mai pubblicata ufficialmente, fatta prima che esistesse il nome Cantàmmo a Gesù! per il coro dei bimbi della parrocchia S. Maria di Montesanto. Disponibile solo su YouTube, dal 16 dicembre 2024.",
  "ardsc": "Singolo di Dylan e Antonio Agata, uscito il 7 agosto 2025.",
  "misteri": "Compilation di canzoni per pregare i 20 misteri del Rosario con un brano specifico.",
  "madre": "Singolo di Iossa, che ne è autore, produttore e interprete. Il brano è ripreso anche nell'album I Misteri del Rosario.",
@@ -53,6 +54,7 @@ DESC = {
 
 # (titolo, [righe di intestazione opzionali prima del brano]) -> tracce in ordine
 TRACKS = {
+ "nasce": ["Nasce In Me Gesù (È Natale In Me)"],
  "misteri": [("Rallégrati, piena di grazia","Misteri della gioia"),("Benedetta tu fra le donne",None),("Il Bambino Gesù",None),("Madre del Canto Nuovo",None),("Abbà è con me",None),
    ("Figlio di Re","Misteri della luce"),("Per un breve istante",None),("Vieni e vedi",None),("Tu Sei L'Eternità",None),("Gesù Mio (Comunione Spirituale)",None),
    ("Getsemani","Misteri del dolore"),("Anima Christi",None),("O Rex Iudaeorum",None),("M' Shalem - Musical Version",None),("Tutto è Compiuto",None),
@@ -96,6 +98,7 @@ TRACKS = {
 
 # Crediti (righe). Fonte: "View credits" di Spotify, salvo indicazione.
 CREDITS = {
+ "nasce": ["Testo e musica originali di «God Is On The Move»: Tony Wood, Cliff Williams, Ian Eskelin, Mikey Howard", "Adattamento in italiano: Angelo Iossa", "Produzione, mix e master: Angelo Iossa", "Chitarre acustiche ed elettriche: Stefano Formato", "Lyric video: Angelo Iossa"],
  "ardsc": ["Artisti: Dylan, Antonio Agata", "© 2025 DylanJAME"],
  "misteri": [
   "1. Rallégrati, piena di grazia: Chiara Granato e Luigi Grieco (voci soliste); cori Iossa, Daniele Di Rosa, Sara Russo; chitarra Raffaele Carboni",

@@ -51,4 +51,5 @@ R = [
 ("mshalem","M' Shalem","2019-04-14","EP","5HkLvCRdEZUWz8UpnTFWT3","M' Shalem","hqAg9V_n3LI",411768,3,"16aed624"),
 ("figlio-di-re","Figlio di Re","2018-09-12","EP","2CUWi4Nq3cmAiAHKQJEQdR","Figlio di Re","_mFWwdc7bC4",2232034,6,"64721ebf"),
 ("vieni-signor","Vieni Signor Gesù","2018-05-25","Singolo","2ORV8CFfZNILjMjWZGILLT","Vieni Signor Gesù","b9489ViPFgE",67652,6,"afe959f7"),
+("nasce","Nasce In Me Gesù","2024-12-16","Inedito",None,None,"ezkJUlAc3b4",5808,0,None),
 ]

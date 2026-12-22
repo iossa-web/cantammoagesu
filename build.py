@@ -144,6 +144,7 @@ SCORES = {
  "san-giuse": [("TESTO E ACCORDI", "/scores/san-giuse-testo-accordi.pdf")],
  "cambia": [("LIBRETTO", "/scores/cambia-in-grazia-anche-il-dolore-libretto.pdf")],
  "salto": [("'A GENTE 'E DIO · TESTO E ACCORDI", "/scores/a-gente-e-dio-testo-accordi.pdf"), ("VIENI SIGNOR GESÙ · LYRICS AND CHORDS", "/scores/vieni-signor-gesu-lyrics-chords.pdf"), ("VIENI E VEDI · TESTO E ACCORDI", "/scores/vieni-e-vedi-testo-accordi.pdf")],
+ "nasce": [("TESTO E ACCORDI", "/scores/nasce-in-me-gesu-testo-accordi.pdf")],
  "gesu-vivo": [("TESTO E ACCORDI", "/scores/gesu-e-vivo-testo-accordi.pdf")],
  "toccami": [("TESTO E ACCORDI", "/scores/toccami-tocame-senor-testo-accordi.pdf")],
  "tocame": [("TESTO E ACCORDI", "/scores/toccami-tocame-senor-testo-accordi.pdf")],
@@ -162,7 +163,7 @@ def links(r):
     if yt and id not in VIDS: out.append(("yt", "YouTube", "https://www.youtube.com/watch?v=" + yt))
     if ak: out.append(("ap", "Apple Music", APPLE[ak]))
     if id == "davide": out.append(("ap", "Apple Music (ES)", APPLE["Al Hijo de David"]))
-    out.append(("am", "Amazon Music", "https://music.amazon.com/search/" + urllib.parse.quote(title.split(" · ")[0] + " Cantàmmo a Gesù")))
+    if id != "nasce": out.append(("am", "Amazon Music", "https://music.amazon.com/search/" + urllib.parse.quote(title.split(" · ")[0] + " Cantàmmo a Gesù")))
     out += [("file", l, u) for l, u in SCORES.get(id, [])]
     return out
 PAYPAL_URL = "https://www.paypal.me/angeloiossa"  # da inserire: link PayPal fornito dall'utente. Vuoto = sezione non mostrata.

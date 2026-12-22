@@ -324,3 +324,40 @@ Grande, forte, santo è il Signore Dio,
 Colui che era, che è e che viene,
 l’Alfa e l’Omega, l’Onnipotente Gesù.
 """)
+
+L["tu sei prezioso ai miei occhi"] = dict(src="Dylan Varriale", text="""Tu sei prezioso ai miei occhi
+Tu sei degno di stima
+
+Non temere perché, io sono con te
+Sono il tuo Dio, il tuo Salvator
+Il santo di Israel
+
+Se dovrai attraversare il fuoco non brucerai
+Se dovrai attraversare i fiumi non annegherai
+Perché Io sarò con te, non ti lascerò mai
+non ti lascerò mai
+
+Tu sei prezioso ai miei occhi
+Tu sei degno di stima (x2)
+Ed Io ti amo, Io ti amo, Io ti amo, Io ti amo (x2)
+Tu appartieni a me, tu appartieni a me
+Tu appartieni a me, tu appartieni a me
+
+Tu sei prezioso ai miei occhi
+Tu sei degno di stima.
+""")
+L["signore pietà"] = dict(src="Testo liturgico", text="""Signore Pietà
+Cristo Pietà
+Signore Pietà
+Pietà
+Di Noi
+Signore Pietà
+Cristo Pietà
+Signore Pietà
+Pietà
+Di Noi
+""")
+L["padre nostro"] = dict(src="Testo liturgico", text="""Padre Nostro
+Che Sei Nei Cieli
+""")
+ALIAS["tu sei prezioso ai miei occhi (worship version)"] = "tu sei prezioso ai miei occhi"

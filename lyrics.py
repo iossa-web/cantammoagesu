@@ -361,3 +361,27 @@ L["padre nostro"] = dict(src="Testo liturgico", text="""Padre Nostro
 Che Sei Nei Cieli
 """)
 ALIAS["tu sei prezioso ai miei occhi (worship version)"] = "tu sei prezioso ai miei occhi"
+
+L["padre nostro"] = dict(src="Testo liturgico", text="""Padre nostro, che sei nei cieli,
+sia santificato il tuo nome,
+venga il tuo regno,
+sia fatta la tua volontà,
+come in cielo così in terra.
+Dacci oggi il nostro pane quotidiano,
+e rimetti a noi i nostri debiti
+come anche noi li rimettiamo ai nostri debitori,
+e non abbandonarci alla tentazione,
+ma liberaci dal male.
+""")
+L["agnello di dio"] = dict(src="Testo liturgico", text="""Agnello di Dio,
+che togli i peccati del mondo,
+abbi pietà di noi.
+
+Agnello di Dio,
+che togli i peccati del mondo,
+abbi pietà di noi.
+
+Agnello di Dio,
+che togli i peccati del mondo,
+dona a noi la pace.
+""")

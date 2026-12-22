@@ -80,6 +80,7 @@ IG_EMBED = (
 from releases import R, S
 from catalog import DESC, TRACKS, CREDITS
 from lyrics import L as LY, ALIAS
+import i18n as T
 def lykey(t, rid=None):
     k=t.lower().replace("’","'").replace("‘","'")
     k=re.sub(r"musical karaoke version","musical version",k); k=re.sub(r"\s-\s(musical version)",r" (\1)",k)
@@ -190,7 +191,8 @@ DONA = dict(
 REMOTE = {"dime-palabra": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/4f/93/be/4f93be65-7cbc-64db-016a-153d03603bff/0.jpg/592x592bb.webp",
  "pescador": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/be/d3/78/bed378ca-ad32-5502-0464-716e97b7d116/0.jpg/592x592bb.webp"}
 import json as _j
-LYJSON=_j.dumps(LY,ensure_ascii=False).replace("<","\\u003c")
+UIT_JSON=_j.dumps(T.UIJS,ensure_ascii=False)
+LYJSON=_j.dumps({k: dict(v, se=T.src(v.get("src",""),"en"), ss=T.src(v.get("src",""),"es")) for k, v in LY.items()},ensure_ascii=False).replace("<","\\u003c")
 def cov(i): return REMOTE.get(i) or f"/images/covers/{i}.webp"
 DONA_NOTE = dict(it="Puoi scrivere nella causale del pagamento: Contributo Cantàmmo a Gesù!", en="You can write in the payment note: Contributo Cantàmmo a Gesù!", es="Podés escribir en el concepto del pago: Contributo Cantàmmo a Gesù!")
 RELEASES = []
@@ -200,13 +202,24 @@ for r in R:
         tracks=TRACKS.get(r[0], []), credits=CREDITS.get(r[0], []), links=links(r), videos=VIDS.get(r[0]) or ([(r[6], "Guarda su YouTube")] if r[6] else []), tags=TAGS.get(r[0], "").split() + (["spartiti"] if r[0] in SCORES else []), views=r[7] or 0, season=r[8]))
 RELEASES.sort(key=lambda r: r["date"], reverse=True)
 
+def _at(tr): return f' data-en="{e(tr[0])}" data-es="{e(tr[1] or tr[0])}"'
+def I(it, tr):
+    if not tr or (tr[0] == it and tr[1] == it): return e(it)
+    return f'<span class="i"{_at(tr)}>{e(it)}</span>'
+def IU(it): return I(it, T.UI.get(it))
+def IA(it, up=False):
+    tr = T.UI.get(it)
+    if not tr: return ""
+    if up: tr = (tr[0].upper(), tr[1].upper())
+    return f' class="i"{_at(tr)}'
+
 def social(key, label):
     return f'<a class="soc" href="{L[key]}" target="_blank" rel="noopener" aria-label="{e(label)}">{ICON[key]}</a>'
 
 def build():
     def cover(r):
         return (f'<button class="cover" data-id="{r["id"]}" data-date="{r["date"]}" data-title="{e(r["title"].lower())}" data-pop="{r["views"]}" data-season="{r["season"]}" data-tags="{' '.join(r['tags'])}"{' data-res="1"' if "spartiti" in r["tags"] else ""} aria-label="{e(r["title"])}">'
-                f'<img src="{cov(r["img"])}" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{e(S[r["season"]])}</span></button>')
+                f'<img src="{cov(r["img"])}" width="240" height="240" alt="" loading="lazy"><span class="ct">{e(r["title"])}</span><span class="cd">{e(r["date"][:4])}</span><span class="cs">{I(S[r["season"]], T.SEASON.get(S[r["season"]]))}</span></button>')
     reel_html = "".join(cover(r) for r in RELEASES[:5])
     grid_html = "".join(cover(r) for r in RELEASES)
     def dlg(r):
@@ -218,29 +231,29 @@ def build():
             for i, (t, h) in enumerate(tr):
                 if h:
                     j = next((k for k in sorted(heads) if k > i), len(tr))
-                    items.append(f'<li class="gh">{e(h)} <small>tracce {i+1}-{j}</small></li>')
+                    items.append(f'<li class="gh">{IU(h)} <small>{I("tracce %d-%d" % (i+1, j), ("tracks %d-%d" % (i+1, j), "temas %d-%d" % (i+1, j)))}</small></li>')
                 k = lykey(t, r["id"])
                 items.append(f'<li class="t"><button class="lk" data-ly="{e(k)}">{e(t)}</button></li>' if k else f'<li class="t">{e(t)}</li>')
             tl = f'<ol class="tl2">{"".join(items)}</ol>'
             if len(tr) > 8:
-                tl = f'<details class="dt"><summary>Tracklist ({len(tr)})</summary>{tl}</details>'
+                tl = f'<details class="dt"><summary>{IU("Tracklist")} ({len(tr)})</summary>{tl}</details>'
             else:
-                tl = f'<p class="dh">Tracklist</p>{tl}'
+                tl = f'<p class="dh">{IU("Tracklist")}</p>{tl}'
         cr = ""
         if r["credits"]:
-            cr = '<details class="dt"><summary>Crediti</summary>' + "".join(f"<p>{e(c)}</p>" for c in r["credits"]) + "</details>"
-        note = f"<p>{e(r['note'])}</p>" if r["note"] else ""
+            cr = '<details class="dt"><summary>' + IU("Crediti") + '</summary>' + "".join("<p>" + I(c, (T.credit(c, "en"), T.credit(c, "es"))) + "</p>" for c in r["credits"]) + "</details>"
+        note = "<p>" + I(r["note"], T.DESC.get(r["id"])) + "</p>" if r["note"] else ""
         vids = ""
         if r["videos"]:
-            vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{e(t)}</span></a>' for v, t in r["videos"]) + "</div>"
+            vids = '<div class="vids">' + "".join(f'<a class="vid" href="https://www.youtube.com/watch?v={v}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/{v}/mqdefault.jpg" width="320" height="180" alt="" loading="lazy"></span><span class="vt">{IU(t)}</span></a>' for v, t in r["videos"]) + "</div>"
         def _b(k, l, u):
-            if k == "file": return f'<a class="rb" href="{e(u)}" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{e(l)}</a>'
+            if k == "file": return f'<a class="rb" href="{e(u)}" target="_blank" rel="noopener"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{I(l, T.file_label(l))}</a>'
             es = ' <small>ES</small>' if l.endswith("(ES)") else ""
             return f'<a class="sb sb-{k}" href="{e(u)}" target="_blank" rel="noopener" aria-label="{e(l)}" title="{e(l)}"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-{k}"/></svg>{es}</a>'
         sb = "".join(_b(*x) for x in r["links"] if x[0] != "file")
         fb = "".join(_b(*x) for x in r["links"] if x[0] == "file")
         btns = f'<div class="streams">{sb}</div>' + (f'<div class="res">{fb}</div>' if fb else "")
-        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{e(r["kind"])} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{e(S[r["season"]])}{"".join(" · "+e(TAGN[t]) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{cr}{vids}<div class="btns">{btns}</div></div></div></dialog>'
+        return f'<dialog id="d-{r["id"]}"><div class="card"><button class="x" aria-label="Chiudi">×</button><img src="{cov(r["img"])}" alt="" width="360" height="360"><div class="inf"><h3>{e(r["title"])}</h3><p class="meta">{I(r["kind"], T.KIND.get(r["kind"]))} · {e(r["date"])} · {e(r["by"])}</p><p class="tg">{I(S[r["season"]], T.SEASON.get(S[r["season"]]))}{"".join(" · "+I(TAGN[t], T.TAG.get(TAGN[t])) for t in r["tags"] if t != "spartiti")}</p>{note}{tl}{cr}{vids}<div class="btns">{btns}</div></div></div></dialog>'
     dialogs_html = "".join(dlg(r) for r in RELEASES)
     PLACES = [
         ("Parrocchia Santa Maria di Montesanto", "Piazza Montesanto 26, 80135 Napoli", "dove è nato il progetto · parroco: don Maurizio Di Matteo", None),
@@ -249,9 +262,9 @@ def build():
     ]
     def place(n, addr, note, ig):
         q = urllib.parse.quote_plus(addr)
-        extra = f'<span class="pn">{e(note)}</span>' if note else ""
+        extra = f'<span class="pn">{IU(note)}</span>' if note else ""
         igl = f'<a class="plain" href="{e(ig)}" target="_blank" rel="noopener">Instagram ↗</a>' if ig else ""
-        return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{e(TXT["maps"])} ↗</a>{igl}</li>'
+        return f'<li><strong>{e(n)}</strong>{extra}<span class="pa">{e(addr)}</span><a class="plain" href="{L["maps"]}{q}" target="_blank" rel="noopener">{IU(TXT["maps"])} ↗</a>{igl}</li>'
     SLAB = dict(it=["Le origini","Lingua e dialetto","I canti e chi li scrive","I musical","M' Shalem","La discografia","Rave 4 Christ","In scena","Luce di speranza"],
       en=["Origins","Language and dialect","The songs and who writes them","The musicals","M' Shalem","The discography","Rave 4 Christ","On stage","Luce di speranza"],
       es=["Los orígenes","Lengua y dialecto","Los cantos y quienes los escriben","Los musicales","M' Shalem","La discografía","Rave 4 Christ","En escena","Luce di speranza"])
@@ -292,7 +305,7 @@ def build():
 </head>
 <body>{SPRITE}
 <header class="top"><a class="brand" href="#top" aria-label="Cantàmmo a Gesù!">Cantàmmo a Gesù!</a>
-<a class="pill" href="{L['mail']}">{e(TXT['contact'])}</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
+<a class="pill" href="{L['mail']}">{IU(TXT['contact'])}</a><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button></header>
 <nav class="menu" id="menu" hidden>{menu_html}</nav>
 <main id="top">
 <section class="hero">
@@ -303,35 +316,35 @@ def build():
 <p class="langs" id="langs" hidden><button data-l="it">IT</button><button data-l="en">EN</button><button data-l="es">ES</button></p>
 </section>
 <section class="reel" id="uscite">
-<h2>ULTIME USCITE</h2>
+<h2{IA("ULTIME USCITE")}>ULTIME USCITE</h2>
 <div class="reel-track">{reel_html}</div>
 <p class="scorenote">{"".join(f'<span class="tl" lang="{l}">{e(SCORE_NOTE[l])}</span>' for l in ("it","en","es"))}</p>
 <p class="more"><button id="more" aria-expanded="false" aria-controls="disco">VEDI DISCOGRAFIA COMPLETA</button></p>
 <div id="disco" hidden>
-<p class="sorts" role="group" aria-label="Ordina"><button data-s="date" aria-pressed="true">PIÙ RECENTI</button><button data-s="title" aria-pressed="false">A–Z</button><button data-s="pop" aria-pressed="false">PIÙ ASCOLTATE</button><button data-s="season" aria-pressed="false">TEMPO LITURGICO</button></p>
-<p class="filters" id="filters" role="group" aria-label="Filtra per tema"><button data-f="" aria-pressed="true">TUTTI</button>{"".join(f'<button data-f="{k}" aria-pressed="false">{e(v.upper())}</button>' for k, v in TAGN.items() if any(k in x["tags"] for x in RELEASES))}</p>
+<p class="sorts" role="group" aria-label="Ordina"><button data-s="date" aria-pressed="true"{IA("PIÙ RECENTI")}>PIÙ RECENTI</button><button data-s="title" aria-pressed="false">A–Z</button><button data-s="pop" aria-pressed="false"{IA("PIÙ ASCOLTATE")}>PIÙ ASCOLTATE</button><button data-s="season" aria-pressed="false"{IA("TEMPO LITURGICO")}>TEMPO LITURGICO</button></p>
+<p class="filters" id="filters" role="group" aria-label="Filtra per tema"><button data-f="" aria-pressed="true"{IA("TUTTI")}>TUTTI</button>{"".join(f'<button data-f="{k}" aria-pressed="false"{(' class="i"' + _at((T.TAG[v][0].upper(), T.TAG[v][1].upper()))) if v in T.TAG else ""}>{e(v.upper())}</button>' for k, v in TAGN.items() if any(k in x["tags"] for x in RELEASES))}</p>
 <div class="grid" id="grid" data-sort="date">{grid_html}</div>
 </div>
 </section>
 {dialogs_html}
 <section class="story" id="storia">{story_html}</section>
 <section class="ig" id="instagram">
-<h2>{e(TXT['ig'])}</h2>
+<h2>{IU(TXT['ig'])}</h2>
 <div class="ig-box">{IG_EMBED}</div>
 </section>
 {dona_html}
 <section class="find" id="dove-trovarci">
 <div class="find-grid">
 <div class="col">
-<h2>{e(TXT['where'])}</h2>
-<h3>{e(TXT['social'])}</h3>
+<h2>{IU(TXT['where'])}</h2>
+<h3>{IU(TXT['social'])}</h3>
 <p class="socs">{social('youtube','YouTube')}{social('tiktok','TikTok')}{social('instagram','Instagram')}</p>
-<h3>{e(TXT['email'])}</h3>
+<h3>{IU(TXT['email'])}</h3>
 <p><a class="mail" href="{L['mail']}">CANTAMMOAGESU@GMAIL.COM</a></p>
 </div>
 <div class="col">
-<h3>{e(TXT['city'])}</h3>
-<p>{e(TXT['city_t'])}</p>
+<h3>{IU(TXT['city'])}</h3>
+<p>{IU(TXT['city_t'])}</p>
 <ul class="places">{places_html}</ul>
 </div>
 </div>
@@ -339,7 +352,7 @@ def build():
 </main>
 <footer><p>© 2026 Cantàmmo a Gesù! Musica Cattolica Napoli · <a class="ckl" href="/privacy/">Privacy</a></p></footer>
 <script src="/assets/lead.js" defer></script>
-<script type="application/json" id="lyr">{LYJSON}</script><script>var LYR=JSON.parse(document.getElementById("lyr").textContent);(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");var bg=document.getElementById("burger"),mn=document.getElementById("menu");function cl(){{mn.hidden=true;bg.setAttribute("aria-expanded","false")}}bg.addEventListener("click",function(){{var o=mn.hidden;mn.hidden=!o;bg.setAttribute("aria-expanded",o)}});mn.addEventListener("click",function(ev){{var a=ev.target.closest("a");if(!a)return;cl();if(a.dataset.t==="disco"){{ev.preventDefault();if(d.hidden)m.click();setTimeout(function(){{d.scrollIntoView({{behavior:"smooth"}})}},50)}}}});var tp=document.querySelector(".top");function sc(){{tp.classList.toggle("scrolled",window.scrollY>40)}}sc();window.addEventListener("scroll",sc,{{passive:true}});document.addEventListener("keydown",function(ev){{if(ev.key==="Escape")cl()}});m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=o?"NASCONDI DISCOGRAFIA":"VEDI DISCOGRAFIA COMPLETA"}});var cs=[].slice.call(g.children);document.getElementById("filters").addEventListener("click",function(ev){{var f=ev.target.dataset&&ev.target.dataset.f;if(f===undefined)return;this.querySelectorAll("button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.f===f)}});cs.forEach(function(c){{c.hidden=f!==""&&(" "+c.dataset.tags+" ").indexOf(" "+f+" ")<0}})}});d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{var c=d.querySelector(".card");function go(fn){{if(matchMedia("(prefers-reduced-motion:reduce)").matches){{fn();return}}var a=c.animate([{{transform:"perspective(1200px) rotateY(0)"}},{{transform:"perspective(1200px) rotateY(90deg)"}}],{{duration:170,easing:"ease-in"}});a.onfinish=function(){{fn();c.animate([{{transform:"perspective(1200px) rotateY(-90deg)"}},{{transform:"perspective(1200px) rotateY(0)"}}],{{duration:170,easing:"ease-out"}})}}}}d.addEventListener("click",ev=>{{var k=ev.target.closest(".lk"),bk=ev.target.closest(".bk");if(k){{var y=LYR[k.dataset.ly];go(function(){{var o=c.querySelector(".lb");if(o)o.remove();var b=document.createElement("div");b.className="lb";var h=document.createElement("button");h.className="bk";h.textContent="\u2190 Indietro";var t=document.createElement("h3");t.textContent=k.textContent;var s=document.createElement("p");s.className="src";s.textContent=y.src;var x=document.createElement("div");x.className="lt";y.text.split("\\n\\n").forEach(function(st){{var p=document.createElement("p");p.textContent=st;x.appendChild(p)}});b.append(h,t,s,x);c.appendChild(b);c.classList.add("back");d.scrollTop=0}})}}else if(bk){{go(function(){{c.classList.remove("back");d.scrollTop=0}})}}}});d.addEventListener("close",function(){{c.classList.remove("back")}})}});document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
+<script type="application/json" id="lyr">{LYJSON}</script><script>var LYR=JSON.parse(document.getElementById("lyr").textContent);var CL="it",UIT={UIT_JSON};(function(){{var m=document.getElementById("more"),d=document.getElementById("disco"),g=document.getElementById("grid");var bg=document.getElementById("burger"),mn=document.getElementById("menu");function cl(){{mn.hidden=true;bg.setAttribute("aria-expanded","false")}}bg.addEventListener("click",function(){{var o=mn.hidden;mn.hidden=!o;bg.setAttribute("aria-expanded",o)}});mn.addEventListener("click",function(ev){{var a=ev.target.closest("a");if(!a)return;cl();if(a.dataset.t==="disco"){{ev.preventDefault();if(d.hidden)m.click();setTimeout(function(){{d.scrollIntoView({{behavior:"smooth"}})}},50)}}}});var tp=document.querySelector(".top");function sc(){{tp.classList.toggle("scrolled",window.scrollY>40)}}sc();window.addEventListener("scroll",sc,{{passive:true}});document.addEventListener("keydown",function(ev){{if(ev.key==="Escape")cl()}});m.addEventListener("click",function(){{var o=d.hidden;d.hidden=!o;m.setAttribute("aria-expanded",o);m.textContent=UIT[CL][o?"hide":"show"]}});var cs=[].slice.call(g.children);document.getElementById("filters").addEventListener("click",function(ev){{var f=ev.target.dataset&&ev.target.dataset.f;if(f===undefined)return;this.querySelectorAll("button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.f===f)}});cs.forEach(function(c){{c.hidden=f!==""&&(" "+c.dataset.tags+" ").indexOf(" "+f+" ")<0}})}});d.querySelector(".sorts").addEventListener("click",function(ev){{var k=ev.target.dataset&&ev.target.dataset.s;if(!k)return;d.querySelectorAll(".sorts button").forEach(function(b){{b.setAttribute("aria-pressed",b.dataset.s===k)}});g.dataset.sort=k;cs.sort(function(a,b){{var x=a.dataset,y=b.dataset;if(k==="title")return x.title.localeCompare(y.title,"it");if(k==="pop")return (y.pop-x.pop)||y.date.localeCompare(x.date);if(k==="season")return (x.season-y.season)||y.date.localeCompare(x.date);return y.date.localeCompare(x.date)}});cs.forEach(function(c){{g.appendChild(c)}})}})}})();(function(){{var a=document.getElementById("about"),b=document.getElementById("langs");if(!a)return;var ps=document.querySelectorAll(".tl");function set(l){{ps.forEach(function(p){{p.hidden=p.lang!==l}});CL=l;document.documentElement.lang=l;document.querySelectorAll(".i").forEach(function(s){{if(s.dataset.it===undefined)s.dataset.it=s.textContent;s.textContent=l==="it"?s.dataset.it:(s.dataset[l]||s.dataset.it)}});document.getElementById("more").textContent=UIT[l][document.getElementById("disco").hidden?"show":"hide"];b.querySelectorAll("button").forEach(function(x){{x.setAttribute("aria-pressed",x.dataset.l===l)}})}}var n=(navigator.language||"it").slice(0,2);set(n==="es"||n==="en"?n:"it");b.hidden=false;b.addEventListener("click",function(e){{var l=e.target.dataset&&e.target.dataset.l;if(l)set(l)}})}})();document.querySelectorAll(".cover").forEach(b=>b.addEventListener("click",()=>document.getElementById("d-"+b.dataset.id).showModal()));document.querySelectorAll("dialog").forEach(d=>{{var c=d.querySelector(".card");function go(fn){{if(matchMedia("(prefers-reduced-motion:reduce)").matches){{fn();return}}var a=c.animate([{{transform:"perspective(1200px) rotateY(0)"}},{{transform:"perspective(1200px) rotateY(90deg)"}}],{{duration:170,easing:"ease-in"}});a.onfinish=function(){{fn();c.animate([{{transform:"perspective(1200px) rotateY(-90deg)"}},{{transform:"perspective(1200px) rotateY(0)"}}],{{duration:170,easing:"ease-out"}})}}}}d.addEventListener("click",ev=>{{var k=ev.target.closest(".lk"),bk=ev.target.closest(".bk");if(k){{var y=LYR[k.dataset.ly];go(function(){{var o=c.querySelector(".lb");if(o)o.remove();var b=document.createElement("div");b.className="lb";var h=document.createElement("button");h.className="bk";h.textContent=UIT[CL].back;var t=document.createElement("h3");t.textContent=k.textContent;var s=document.createElement("p");s.className="src";s.textContent=(CL==="en"?y.se:CL==="es"?y.ss:"")||y.src;var x=document.createElement("div");x.className="lt";y.text.split("\\n\\n").forEach(function(st){{var p=document.createElement("p");p.textContent=st;x.appendChild(p)}});b.append(h,t,s,x);c.appendChild(b);c.classList.add("back");d.scrollTop=0}})}}else if(bk){{go(function(){{c.classList.remove("back");d.scrollTop=0}})}}}});d.addEventListener("close",function(){{c.classList.remove("back")}})}});document.querySelectorAll("dialog").forEach(d=>{{d.addEventListener("click",ev=>{{if(ev.target===d||ev.target.classList.contains("x"))d.close()}})}});</script>
 </body>
 </html>
 """

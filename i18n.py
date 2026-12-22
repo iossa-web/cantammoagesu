@@ -38,6 +38,7 @@ UI = {
  "Apri in Maps": ("Open in Maps", "Abrir en Maps"),
  "DAL NOSTRO INSTAGRAM": ("FROM OUR INSTAGRAM", "DE NUESTRO INSTAGRAM"),
  "Crediti": ("Credits", "Créditos"),
+ "Tracklist": ("Tracklist", "Lista de temas"),
  "Guarda su YouTube": ("Watch on YouTube", "Ver en YouTube"),
  "dove è nato il progetto · parroco: don Maurizio Di Matteo": ("where the project was born · parish priest: don Maurizio Di Matteo", "donde nació el proyecto · párroco: don Maurizio Di Matteo"),
  "parroco: don Michele Madonna": ("parish priest: don Michele Madonna", "párroco: don Michele Madonna"),
@@ -173,7 +174,7 @@ VAL = [
  ("versione demo", "demo version", "versión demo"), ("Testo italiano/napoletano", "Italian/Neapolitan lyrics", "Letra en italiano/napolitano"),
  ("Adattamento in spagnolo", "Spanish adaptation", "Adaptación al español"), ("Adattamento e testo italiano", "Italian adaptation and lyrics", "Adaptación y letra en italiano"),
  ("Adattamento italiano", "Italian adaptation", "Adaptación italiana"), ("Testo italiano", "Italian lyrics", "Letra en italiano"),
- ("Autori originali", "Original authors", "Autores originales"), ("adattamento di", "adaptation by", "adaptación de"),
+ ("Autori originali", "Original authors", "Autores originales"), ("salvo", "except", "salvo"), ("adattamento di", "adaptation by", "adaptación de"),
  ("adattamento", "adaptation", "adaptación"), ("coproduzione", "co-production", "coproducción"), ("arrangiamento", "arrangement", "arreglo"),
  ("produzione", "production", "producción"), ("programmazione", "programming", "programación"), ("percussioni", "percussion", "percusión"),
  ("pianoforte", "piano", "piano"), ("tastiere", "keyboards", "teclados"), ("mandolino", "mandolin", "mandolina"), ("flauto", "flute", "flauta"),
@@ -227,6 +228,12 @@ def _value(v, l):
     for rx, en, es in _VALRE: v = rx.sub(en if l == "en" else es, v)
     v = re.sub(r"(?<=[\wà-ÿ\)]) e (?=[A-ZÀ-Ý])", " and " if l == "en" else " y ", v)
     return v
+BOOK_EN = {"Gv": "Jn", "Lc": "Lk", "Ct": "Song", "Os": "Hos", "Ef": "Eph", "Sal": "Ps", "Dn": "Dan", "Ap": "Rev", "Ger": "Jer", "Is": "Is", "Ez": "Ez", "Mt": "Mt", "Mc": "Mk"}
+def bible(v, l):
+    if l == "en":
+        v = re.sub(r"(\d),(\d)", r"\1:\2", v)
+        return re.sub(r"\b(" + "|".join(BOOK_EN) + r")\b", lambda m: BOOK_EN[m.group(1)], v)
+    return re.sub(r"\bGv\b", "Jn", v)
 def credit(c, l):
     """Traduce una riga di crediti, lasciando intatti nomi e titoli."""
     if c in FULL:
@@ -236,7 +243,8 @@ def credit(c, l):
     m = re.match(r"^([^:]{1,70}):\s(.*)$", c, re.S)
     if m:
         lab = _label(m.group(1), l)
-        return (lab if lab else m.group(1)) + ": " + _value(m.group(2), l)
+        val = bible(m.group(2), l) if m.group(1).strip().lower() == "passi biblici" else m.group(2)
+        return (lab if lab else m.group(1)) + ": " + _value(val, l)
     return _value(c, l)
 
 # fonti dei testi (riga sotto il titolo nella finestra dei testi)

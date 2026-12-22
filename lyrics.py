@@ -389,3 +389,25 @@ L["tu sei prezioso ai miei occhi (worship version)"] = dict(src="Dylan Varriale 
 Tu sei degno di stima
 E io ti amo
 """)
+
+L["fornace ardente"] = dict(src="Don M. Madonna, A. Agata, F. De Vita, D. Varriale", text="""Davanti al tuo trono son qui, Signore mio
+Cerco il volto tuo che mi dà gioia
+Mostrami la tua gloria, mostrami la tua gloria
+Fiumi di grazia vera su di me
+Ed inondami, Gesù
+
+Tu fornace ardente, fondimi in te
+Tu fornace ardente, guariscimi
+Tu fornace ardente, fondimi in te
+Tu fornace ardente, guariscimi
+Col fuoco del tuo amor
+
+Davanti al tuo trono son qui, Signore mio [R]
+
+Tu fornace ardente, fondimi in te [R]
+Benedetto tu sul trono del tuo regno
+A te la mia lode innalzerò
+Che la tua fiamma bruci il mio cuore
+Io voglio fondermi in te [x4]
+Tu fornace ardente, fondimi in te [R]
+""")

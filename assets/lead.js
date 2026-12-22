@@ -3,7 +3,7 @@
 // Impostare a true solo dopo aver collegato il database in Vercel (variabili UPSTASH_/KV_).
 var LEAD_ENABLED=false;
 // URL dell'app web Google Apps Script (finisce con /exec). Vuoto = invio non attivo.
-var ENDPOINT="";
+var ENDPOINT="https://script.google.com/macros/s/AKfycbxzo23eqVE4_pBIL5WEAyvQi_FdNqHRn_KCauAKXwtf7qkB99aSSPYH7ljF6FbcimliNg/exec";
 var T={
 it:{ck:"Questo sito usa cookie tecnici e, solo con il tuo consenso, contenuti esterni (Instagram) che possono profilare. Puoi cambiare scelta quando vuoi dal link Cookie in fondo alla pagina.",ok:"ACCETTA",no:"SOLO NECESSARI",cookie:"Cookie",
  h:"Prima di scaricare",p:"Tutte le risorse del sito sono scaricabili gratuitamente. Lascia i tuoi dati per tenerci in contatto.",n:"Nome",c:"Cognome",e:"Email",

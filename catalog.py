@@ -3,7 +3,7 @@
 # Nessun dato inventato: dove non c'è informazione documentata il campo manca.
 
 DESC = {
- "dime-palabra": "Versione spagnola di un canto di Riccardo Sansone, ispirato a Mt 8,8. Progetto di Iossa con Jonatan Narváez, fuori dal catalogo di Cantàmmo a Gesù!.",
+ "dime-palabra": "Versione spagnola di un canto di Riccardo Sansone, ispirato a Mt 8,8. Progetto di Iossa con Jonatan Narváez.",
  "voce-maria": "Canto mariano di Paolo Bisonni e Roberta Torresi, nella versione di Iossa e Jonatan Narváez.",
  "pescador": "Un canto sulla chiamata di Gesù a seguirlo, lasciando la propria barca per essere strumento del suo amore. Iossa e Jonatan Narváez, uscito il 30 luglio 2026.",
  "mshalem-jonatan": "Versione spagnola di M' Shalem (Todo se cumple en Ti) di Iossa e Jonatan Narváez, uscita il 6 marzo 2026.",

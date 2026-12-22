@@ -162,3 +162,4 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .ldgo{background:var(--navy);color:#fff;border-color:var(--navy)}
 .ldgo:disabled{opacity:.6}
 .ldskip{background:none;border:0;color:var(--navy);text-decoration:underline;font:400 .8rem var(--sans);cursor:pointer;padding:4px}
+.ckbar a{color:#fff}

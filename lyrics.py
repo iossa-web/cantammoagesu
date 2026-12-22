@@ -468,3 +468,40 @@ ALIAS["cantàmmo a gesù - demo version"] = "cantàmmo a gesù (demo)"
 ALIAS["cantàmmo a gesù - live"] = "cantàmmo a gesù (demo)"
 
 L["vai, vai"] = dict(src="A. Iossa", text="Vai, vai\nCrídece ancora e nun’ avé paura\nCaccia fore ‘sta voce\nAràpe ‘o core e nun te preoccupà\nChe ‘a vita certo nun fernesce ‘ccà\nE vai\nSi niente ormai te pare cchiù sicuro\nSi ‘o munno te pare strano\nNatale ’n’è cchiù Natale\nSarrà che si crisciuto e nun’ o ssaje\nMa allonga tu ‘na mano amica e vai\n\nLl’ammore mette ‘o pere ncapa a ‘a morte\nE allora ‘nu surriso po’ cagnà ‘nu core triste\nÈ facile a ‘ll’o dicere ma saccio\nCa ccà ce vo’ curaggio\nA cammenà ‘o ccontrario\n\nE allora vai, vai\nCrídece ancora e nun’ avé paura\nCaccia fore ‘sta voce\nAràpe ‘o core e nun te preoccupà\nChe ‘a vita certo nun fernesce ‘ccà\nE vai\nSi niente ormai te pare cchiù sicuro\nSi ‘o munno te pare strano\nNatale ’n’è cchiù Natale\nSarrà che si crisciuto e nun’ o ssaje\nMa allonga tu ‘na mano amica e vai\n\nMa quanto costa a ffà nu poco ‘e bene\nAbbasta forse a nun desiderà\n‘O mmale pe’ cchi ha fatto o te fa’ male\nPartimmo d’o perdono\n‘A casa e pure fore\n\nE ammore vai, vai\nCrídece ancora e nun’ avé paura\nCaccia fore ‘sta voce\nAràpe ‘o core e nun te preoccupà\nChe ‘a vita certo nun fernesce ‘ccà\nE vai\nChe già nun siente 'o peso d'o passato\nSi ‘o miette ‘mmano ‘o Signore\nNatale è cchiù bello ancora\nE vide che regale ‘a vita fa\nSi alluonghe tu ‘na mano amica e vai\nSi alluonghe tu ‘na mano amica e vai")
+
+L["ardsc (mi dios es fiel)"] = dict(src="Dylan, A. Agata · BOZZA da trascrizione automatica YouTube, DA VERIFICARE", text="""Sentí que estaba solo y no tenía nada
+Vivía sin esperanza, pero llegaste Tú
+[?] solo Tú en mi Señor
+No quiero abandonarte, yo solo quiero darme
+Quiero todo de Ti y nada más, Señor
+Solo a Ti, Tú me has dado todo
+Yo quiero gritarlo
+[?] Tu vida entregaste, la cruz por mí
+
+Por eso cantaré, no tengo miedo
+Si Dios a mi lado está
+Me guía y nunca me abandonará
+Porque mi Dios es fiel
+A ritmo de su corazón
+
+In questo mondo zero certezze
+Domande a cui non sai dare risposte
+Alza il tuo sguardo e guarda il cielo
+E ora grida il suo nome e tutto cambierà
+Il suo amore che non va via
+Che mai scappa, sempre resta, fidati
+
+[?]
+
+Nessuno [?] la felicità
+Nessuno [?] la serenità [?]
+
+Un, dos, tres, Jesús
+A mi lado está, me guía y nunca me abandonará
+Porque mi Dios es fiel
+A ritmo de su corazón
+
+Tú que estás escuchando, quiero decirte que Dios es fiel
+No temas y confía en Él
+Dio è fedele, invocalo
+Non avere paura, Lui è con [?] sempre""")

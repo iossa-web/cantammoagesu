@@ -279,3 +279,48 @@ Madre Madre Mia
 Maria
 Prega per me
 """)
+
+L["a te la gloria"] = dict(src="Dylan Varriale", text="""Verse 1
+È proprio qui che io voglio star,
+qui nella Tua tenda,
+e diventar con Te, Gesù,
+una sola cosa.
+
+Pre-Chorus
+Sei l’Agnello immolato per noi.
+A Te la gloria
+per i secoli dei secoli. Amen.
+
+Chorus
+Grande, forte, santo è il Signore Dio,
+Colui che era, che è e che viene,
+l’Alfa e l’Omega, l’Onnipotente Gesù.
+
+Verse 2
+È proprio qui che io voglio star,
+qui nella Tua tenda,
+e diventar con Te, Gesù,
+una sola cosa.
+
+Pre-Chorus
+Sei l’Agnello immolato per noi.
+A Te la gloria
+per i secoli dei secoli. Amen.
+
+Chorus
+Grande, forte, santo è il Signore Dio,
+Colui che era, che è e che viene,
+l’Alfa e l’Omega, l’Onnipotente Gesù.
+
+Bridge
+Sul male hai posto il Tuo sigillo
+e lo gettasti nell’abisso.
+Tu tornerai e di nuovo vincerai. (x3)
+
+E di nuovo vincerai.
+
+Final Chorus
+Grande, forte, santo è il Signore Dio,
+Colui che era, che è e che viene,
+l’Alfa e l’Omega, l’Onnipotente Gesù.
+""")

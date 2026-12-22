@@ -212,3 +212,70 @@ Lui è il Dio con noi
 È Natale in me
 """)
 ALIAS["nasce in me gesù (è natale in me)"] = "nasce in me gesù"
+
+L["madre del canto nuovo"] = dict(src="A. Iossa", text="""madre del canto nuovo
+che sgorga dentro al mio cuor
+cuore che oggi è pieno
+di gratitudine e amor
+amore che ha amato tanto
+dando la vita per me
+madre del canto nuovo
+canto per te
+
+Ave Maria
+Ave Maria
+Madre Madre Mia
+Maria
+Prega per me
+
+Serva del creatore
+che la mia voce sognò
+Madre del Salvatore
+che persa la ritrovò
+Sposa del Santo Spirito
+che la santificò
+Madre del canto nuovo
+ti canterò
+
+Ave Maria
+Ave Maria
+Madre Madre Mia
+Maria
+Prega per me
+
+Madre del canto nuovo
+io sono un gran peccator
+volgi il tuo sguardo al figlio
+mentre gli chiedo perdon
+note come le rose
+Di un nuovo eden in fior
+Madre, o nuova Eva
+ti do il mio cuor
+
+Ave Maria
+Ave Maria
+Madre Madre Mia
+Maria
+Prega per me
+
+Madre che sciogli i nodi
+della mia vita sei tu
+insegnami ad adorare
+il mio signore Gesù
+per i sette dolori
+che hanno trafitto il tuo cuor
+Madre del canto nuovo
+ti canto ancor
+
+Ave Maria
+Ave Maria
+Madre Madre Mia
+Maria
+Prega per me
+
+Ave Maria
+Ave Maria
+Madre Madre Mia
+Maria
+Prega per me
+""")

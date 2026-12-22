@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 // Impostare a true solo dopo aver collegato il database in Vercel (variabili UPSTASH_/KV_).
-var LEAD_ENABLED=false;
+var LEAD_ENABLED=true;
 // URL dell'app web Google Apps Script (finisce con /exec). Vuoto = invio non attivo.
 var ENDPOINT="https://script.google.com/macros/s/AKfycbxzo23eqVE4_pBIL5WEAyvQi_FdNqHRn_KCauAKXwtf7qkB99aSSPYH7ljF6FbcimliNg/exec";
 var T={

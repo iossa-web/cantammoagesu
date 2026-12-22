@@ -4,13 +4,13 @@
 var LEAD_ENABLED=false;
 var T={
 it:{ck:"Questo sito usa cookie tecnici e, solo con il tuo consenso, contenuti esterni (Instagram) che possono profilare. Puoi cambiare scelta quando vuoi dal link Cookie in fondo alla pagina.",ok:"ACCETTA",no:"SOLO NECESSARI",cookie:"Cookie",
- h:"Prima di scaricare",p:"Lascia i tuoi dati: scarichi subito tutto gratuitamente, e solo questa prima volta.",n:"Nome",c:"Cognome",e:"Email",
+ h:"Prima di scaricare",p:"Tutte le risorse del sito sono scaricabili gratuitamente. Lascia i tuoi dati per tenerci in contatto.",n:"Nome",c:"Cognome",e:"Email",
  cons:"Acconsento a ricevere comunicazioni future da Cantàmmo a Gesù! Posso revocare il consenso in ogni momento.",go:"INVIA E SCARICA",skip:"Scarica senza lasciare i dati",err:"Controlla i campi e riprova.",srv:"Invio non riuscito. Riprova tra poco.",dl:"Scarica il file"},
 en:{ck:"This site uses technical cookies and, only with your consent, external content (Instagram) that may profile you. You can change your choice any time from the Cookie link at the bottom of the page.",ok:"ACCEPT",no:"NECESSARY ONLY",cookie:"Cookie",
- h:"Before you download",p:"Leave your details: you download everything for free right away, and only this first time.",n:"First name",c:"Last name",e:"Email",
+ h:"Before you download",p:"All the resources on the site are free to download. Leave your details to keep in touch.",n:"First name",c:"Last name",e:"Email",
  cons:"I agree to receive future communications from Cantàmmo a Gesù! I can withdraw my consent at any time.",go:"SEND AND DOWNLOAD",skip:"Download without leaving my details",err:"Check the fields and try again.",srv:"Could not send. Please try again shortly.",dl:"Download the file"},
 es:{ck:"Este sitio usa cookies técnicas y, solo con tu consentimiento, contenidos externos (Instagram) que pueden crear perfiles. Podés cambiar tu elección cuando quieras desde el enlace Cookie al pie de la página.",ok:"ACEPTAR",no:"SOLO NECESARIAS",cookie:"Cookie",
- h:"Antes de descargar",p:"Dejá tus datos: descargás todo gratis enseguida, y solo esta primera vez.",n:"Nombre",c:"Apellido",e:"Email",
+ h:"Antes de descargar",p:"Todos los recursos del sitio se pueden descargar gratis. Dejá tus datos para mantenernos en contacto.",n:"Nombre",c:"Apellido",e:"Email",
  cons:"Acepto recibir comunicaciones futuras de Cantàmmo a Gesù! Puedo retirar mi consentimiento en cualquier momento.",go:"ENVIAR Y DESCARGAR",skip:"Descargar sin dejar mis datos",err:"Revisá los campos e intentá de nuevo.",srv:"No se pudo enviar. Intentá de nuevo en un momento.",dl:"Descargar el archivo"}};
 var L=(document.documentElement.lang||navigator.language||"it").slice(0,2);if(!T[L])L="it";var t=T[L];
 function get(k){try{return localStorage.getItem(k)}catch(e){return null}}

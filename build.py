@@ -184,6 +184,7 @@ SCORES["misteri"] = [_BAM] + _FDR + [_TFS, ("VIENI E VEDI · TESTO E ACCORDI", _
     ("LA VIA DELL'AMOR · TESTO E ACCORDI", _P("la-via-dellamor-testo-accordi")), ("LA VIA DELL'AMOR · SPARTITO", _P("la-via-dellamor-spartito")),
     ("SOFFIA FORTE · TESTO E ACCORDI", _P("soffia-forte-testo-accordi")), _MON,
     ("M' SHALEM · TESTO E ACCORDI", _P("mshalem-testo-accordi")), ("M' SHALEM · PARTITURA PIANO E VOCE", _P("mshalem-partitura-piano-voce"))]
+SCORES["rallegrati"] = [_BAM]
 SCORES["mshalem-musical"] = [("M' SHALEM · TESTO E ACCORDI", _P("mshalem-testo-accordi")), ("M' SHALEM · PARTITURA PIANO E VOCE", _P("mshalem-partitura-piano-voce")),
     ("LA FEDE DI MARIA · TESTO E ACCORDI", _P("la-fede-di-maria-testo-accordi"))]
 SCORES["porta"] = [("AMMORE È 'O NOMME TUOJO · TESTO E ACCORDI", _P("ammore-testo-accordi")), ("AMMORE È 'O NOMME TUOJO · ACCORDI SEMPLIFICATI", _P("ammore-accordi-semplificati")),

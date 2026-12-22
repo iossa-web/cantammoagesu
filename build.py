@@ -89,7 +89,9 @@ def lykey(t, rid=None):
     cands.append(b)
     for c in cands:
         c=ALIAS.get(c,c)
-        if c=="ave maria" and rid!="ave-maria": continue
+        if c=="ave maria":
+            if rid=="ti-faro": c="ave maria (bach-gounod)"
+            elif rid!="ave-maria": continue
         if c in LY: return c
     return None
 from icons import ICONS

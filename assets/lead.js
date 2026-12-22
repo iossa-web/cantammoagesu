@@ -2,6 +2,8 @@
 "use strict";
 // Impostare a true solo dopo aver collegato il database in Vercel (variabili UPSTASH_/KV_).
 var LEAD_ENABLED=false;
+// URL dell'app web Google Apps Script (finisce con /exec). Vuoto = invio non attivo.
+var ENDPOINT="";
 var T={
 it:{ck:"Questo sito usa cookie tecnici e, solo con il tuo consenso, contenuti esterni (Instagram) che possono profilare. Puoi cambiare scelta quando vuoi dal link Cookie in fondo alla pagina.",ok:"ACCETTA",no:"SOLO NECESSARI",cookie:"Cookie",
  h:"Prima di scaricare",p:"Tutte le risorse del sito sono scaricabili gratuitamente. Lascia i tuoi dati per tenerci in contatto.",n:"Nome",c:"Cognome",e:"Email",
@@ -42,10 +44,10 @@ function modal(href){var o=el("div","ldov");o.setAttribute("role","dialog");o.se
  f.onsubmit=function(ev){ev.preventDefault();er.hidden=true;
   if(!f.nome.value.trim()||!f.cognome.value.trim()||!f.email.checkValidity()||!f.email.value||!f.consent.checked){er.textContent=t.err;er.hidden=false;return}
   var btn=f.querySelector(".ldgo");btn.disabled=true;
-  fetch("/api/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome:f.nome.value,cognome:f.cognome.value,email:f.email.value,website:f.website.value,consent:true,lang:L,file:href})})
+  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:f.nome.value,cognome:f.cognome.value,email:f.email.value,website:f.website.value,consent:true,lang:L,file:href})})
   .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){if(j&&j.ok)done("ok");else{btn.disabled=false;er.textContent=t.srv;er.hidden=false}})
   .catch(function(){btn.disabled=false;er.textContent=t.srv;er.hidden=false})}}
-function initLead(){if(!LEAD_ENABLED&&!/[?&]lead=1\b/.test(location.search))return;document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="/scores/"]');if(!a||get("cag_lead"))return;ev.preventDefault();modal(a.getAttribute("href"))})}
+function initLead(){if(!ENDPOINT)return;if(!LEAD_ENABLED&&!/[?&]lead=1\b/.test(location.search))return;document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="/scores/"]');if(!a||get("cag_lead"))return;ev.preventDefault();modal(a.getAttribute("href"))})}
 function init(){initCookies();initLead()}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();

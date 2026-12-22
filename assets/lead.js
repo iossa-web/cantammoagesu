@@ -44,8 +44,8 @@ function modal(href){var o=el("div","ldov");o.setAttribute("role","dialog");o.se
  f.onsubmit=function(ev){ev.preventDefault();er.hidden=true;
   if(!f.nome.value.trim()||!f.cognome.value.trim()||!f.email.checkValidity()||!f.email.value||!f.consent.checked){er.textContent=t.err;er.hidden=false;return}
   var btn=f.querySelector(".ldgo");btn.disabled=true;
-  fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:f.nome.value,cognome:f.cognome.value,email:f.email.value,website:f.website.value,consent:true,lang:L,file:href})})
-  .then(function(r){return r.json().catch(function(){return{ok:false}})}).then(function(j){if(j&&j.ok)done("ok");else{btn.disabled=false;er.textContent=t.srv;er.hidden=false}})
+  fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:f.nome.value,cognome:f.cognome.value,email:f.email.value,website:f.website.value,consent:true,lang:L,file:href})})
+  .then(function(){done("ok")})
   .catch(function(){btn.disabled=false;er.textContent=t.srv;er.hidden=false})}}
 function initLead(){if(!ENDPOINT)return;if(!LEAD_ENABLED&&!/[?&]lead=1\b/.test(location.search))return;document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="/scores/"]');if(!a||get("cag_lead"))return;ev.preventDefault();modal(a.getAttribute("href"))})}
 function init(){initCookies();initLead()}

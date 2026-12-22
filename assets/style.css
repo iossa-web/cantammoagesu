@@ -143,3 +143,22 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .card.back{display:block}
 .lb{padding:8px 4px 4px}.lb .bk{-webkit-appearance:none;appearance:none;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--navy);cursor:pointer}
 .lb h3{margin:10px 0 2px}.lb .src{margin:0 0 14px;font-size:.85rem;opacity:.7}.lb .lt p{margin:0 0 16px;white-space:pre-line;line-height:1.5}
+.ckbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;box-shadow:0 -4px 18px #0006}
+.ckbar p{margin:0;max-width:640px;font-size:.82rem;line-height:1.45}
+.ckbtns{display:flex;gap:8px;flex-wrap:wrap}
+.ckbtns button,.ldgo{font:800 .72rem/1 var(--sans);letter-spacing:.12em;border-radius:99px;padding:12px 18px;cursor:pointer;border:1.5px solid #fff;background:transparent;color:#fff}
+.ckbtns .ckok,.ldgo{background:#fff;color:var(--navy)}
+.ckl{color:inherit;text-decoration:underline}
+.ldov{position:fixed;inset:0;z-index:70;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.ldbox{background:#fff;color:var(--navy);border-radius:12px;max-width:420px;width:100%;padding:24px;display:flex;flex-direction:column;gap:12px}
+.ldbox h3{margin:0;font:800 1.2rem/1.2 var(--serif);letter-spacing:.03em}
+.ldbox p{margin:0;font-size:.9rem;line-height:1.45}
+.ldbox label{display:flex;flex-direction:column;gap:4px;font:700 .75rem/1 var(--sans);letter-spacing:.08em}
+.ldbox input:not([type=checkbox]){font:400 1rem var(--sans);padding:11px 12px;border:1.5px solid #9bb7cc;border-radius:8px;color:var(--navy)}
+.ldbox .chk{flex-direction:row;gap:10px;align-items:flex-start;font:400 .8rem/1.4 var(--sans);letter-spacing:0}
+.ldbox .chk input{margin-top:3px;flex:none}
+.ldbox .hp{position:absolute;left:-9999px;width:1px;height:1px}
+.ldbox .lderr{color:var(--acc);font-weight:700}
+.ldgo{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ldgo:disabled{opacity:.6}
+.ldskip{background:none;border:0;color:var(--navy);text-decoration:underline;font:400 .8rem var(--sans);cursor:pointer;padding:4px}

@@ -81,8 +81,17 @@ IG_EMBED = (
 from releases import R, S
 from catalog import DESC, TRACKS, CREDITS
 from lyrics import L as LY, ALIAS
-def lykey(t):
-    k=t.lower().replace("’","'").replace("‘","'"); k=re.sub(r" - live$","",k); k=ALIAS.get(k,k); return k if k in LY else None
+def lykey(t, rid=None):
+    k=t.lower().replace("’","'").replace("‘","'")
+    k=re.sub(r"musical karaoke version","musical version",k); k=re.sub(r"\s-\s(musical version)",r" (\1)",k)
+    cands=[k]
+    b=re.sub(r"\s*[-(\[]\s*(?:acoustic instrumental|acoustic version|acoustic|instrumental version|instrumental|karaoke version|karaoke|demo version|extended version|extended|live|rave 4 christ remix|remix instrumental)\s*\)?\]?\s*$","",k).strip()
+    cands.append(b)
+    for c in cands:
+        c=ALIAS.get(c,c)
+        if c=="ave maria" and rid!="ave-maria": continue
+        if c in LY: return c
+    return None
 from icons import ICONS
 SPRITE = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + "".join(f'<symbol id="i-{k}" viewBox="0 0 24 24"><path d="{v}"/></symbol>' for k, v in ICONS.items()) + "</svg>"
 APPLE = dict(l.rstrip("\n").split("|") for l in open(ROOT/"apple.txt", encoding="utf-8"))
@@ -182,7 +191,7 @@ def build():
     grid_html = "".join(cover(r) for r in RELEASES)
     def dlg(r):
         tl = ""
-        if len(r["tracks"]) > 1 or any(lykey(t if isinstance(t,str) else t[0]) for t in r["tracks"]):
+        if len(r["tracks"]) > 1 or any(lykey(t if isinstance(t,str) else t[0], r["id"]) for t in r["tracks"]):
             items, grp, n0, n = [], None, 0, 0
             tr = [(t, None) if isinstance(t, str) else t for t in r["tracks"]]
             heads = {i: h for i, (t, h) in enumerate(tr) if h}
@@ -190,7 +199,7 @@ def build():
                 if h:
                     j = next((k for k in sorted(heads) if k > i), len(tr))
                     items.append(f'<li class="gh">{e(h)} <small>tracce {i+1}-{j}</small></li>')
-                k = lykey(t)
+                k = lykey(t, r["id"])
                 items.append(f'<li class="t"><button class="lk" data-ly="{e(k)}">{e(t)}</button></li>' if k else f'<li class="t">{e(t)}</li>')
             tl = f'<ol class="tl2">{"".join(items)}</ol>'
             if len(tr) > 8:

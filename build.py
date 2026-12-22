@@ -170,7 +170,7 @@ DONA = dict(
   it=("SOSTIENI IL LAVORO", "Testi, partiture e basi musicali sono e saranno scaricabili gratuitamente, man mano che il catalogo viene organizzato. Se vuoi, puoi contribuire liberamente al lavoro editoriale, che continua ancora oggi.", "DONA CON PAYPAL"),
   en=("SUPPORT THE WORK", "Lyrics, scores and backing tracks are and will be free to download, as the catalog gets organized. If you wish, you can freely contribute to the editorial work, which is still ongoing today.", "DONATE WITH PAYPAL"),
   es=("APOYÁ EL TRABAJO", "Letras, partituras y bases musicales son y serán de descarga gratuita, a medida que se organice el catálogo. Si querés, podés contribuir libremente con el trabajo editorial, que continúa hoy.", "DONAR CON PAYPAL"))
-REMOTE = {"ardsc": "https://i.scdn.co/image/ab67616d00001e029a296be6b84f855d20d08a85"}
+REMOTE = {}
 import json as _j
 LYJSON=_j.dumps(LY,ensure_ascii=False).replace("<","\\u003c")
 def cov(i): return REMOTE.get(i) or f"/images/covers/{i}.webp"

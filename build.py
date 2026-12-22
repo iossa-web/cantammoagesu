@@ -127,6 +127,7 @@ SCORES = {
  "davide": [("TESTO E ACCORDI (IT)", "/scores/al-figlio-di-davide-testo-accordi.pdf"), ("LETRA Y ACORDES (ES)", "/scores/al-hijo-de-david-letra-acordes.pdf")],
  "figlio-di-re": [("PARTITURA COMPLETA", "/scores/figlio-di-re-partitura-completa.pdf")],
  "mshalem": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
+ "mshalem-acustica": [("TESTO E ACCORDI", "/scores/mshalem-testo-accordi.pdf"), ("PARTITURA PIANO E VOCE", "/scores/mshalem-partitura-piano-voce.pdf")],
  "mshalem-en": [("LYRICS AND CHORDS (EN)", "/scores/mshalem-fulfilled-in-you-lyrics-chords.pdf")],
  "mshalem-es": [("LETRAS Y ACORDES (ES)", "/scores/mshalem-todo-se-cumple-en-ti-letras-acordes.pdf")],
  "ti-faro": [("TESTI E ACCORDI", "/scores/ti-faro-mia-sposa-album-testi-accordi.pdf")],
@@ -254,7 +255,10 @@ def build():
       en=["Origins","Language and dialect","The songs and who writes them","The musicals","M' Shalem","The discography","Rave 4 Christ","On stage","Luce di speranza"],
       es=["Los orígenes","Lengua y dialecto","Los cantos y quienes los escriben","Los musicales","M' Shalem","La discografía","Rave 4 Christ","En escena","Luce di speranza"])
     SLINK = dict(it="Potrebbe interessarti", en="You might be interested", es="Podría interesarte")
-    story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<details><summary>{e(SLAB[l][k])}</summary><p>{e(t)}</p></details>" for k, t in enumerate(TXT["story"][l])) + f'<p class="sl">{e(SLINK[l])}</p><p class="sl2"><a class="btn" href="https://iossa.me" target="_blank" rel="noopener">iossa.me</a> <a class="btn" href="https://madredelcantonuovo.musica.ar" target="_blank" rel="noopener">madredelcantonuovo.musica.ar</a></p></div>' for l in ("it","en","es"))
+    for _l in ("it","en","es"):
+        TXT["story"][_l][7], TXT["story"][_l][8] = TXT["story"][_l][8], TXT["story"][_l][7]
+        SLAB[_l][7], SLAB[_l][8] = SLAB[_l][8], SLAB[_l][7]
+    story_html = "".join(f'<div class="tl" lang="{l}"><h2>{e(TXT["story_h"][l])}</h2>' + "".join(f"<details><summary>{e(SLAB[l][k])}</summary><p>{e(t)}</p></details>" for k, t in enumerate(TXT["story"][l])) + f'<p class="sl">{e(SLINK[l])}</p><p class="sl2"><a class="lg" href="https://iossa.me" target="_blank" rel="noopener" aria-label="iossa.me"><img src="/assets/logo-iossa.svg" alt="IOSSA" width="2082" height="1896" loading="lazy"></a><a class="lg" href="https://madredelcantonuovo.musica.ar" target="_blank" rel="noopener" aria-label="Madre del Canto Nuovo · madredelcantonuovo.musica.ar"><img src="/images/logo-mcn.webp" alt="Madre del Canto Nuovo, Casa de Música Tandil" width="300" height="380" loading="lazy"></a></p></div>' for l in ("it","en","es"))
     MENU = [("uscite", ("Ultime uscite","Latest releases","Últimos lanzamientos")),
             ("disco", ("Discografia completa","Full discography","Discografía completa")),
             ("storia", ("La nostra storia","Our story","Nuestra historia")),

@@ -163,3 +163,4 @@ html{scroll-behavior:smooth}.story,.ig,.dona,.find,.reel,#disco{scroll-margin-to
 .ldgo:disabled{opacity:.6}
 .ldskip{background:none;border:0;color:var(--navy);text-decoration:underline;font:400 .8rem var(--sans);cursor:pointer;padding:4px}
 .ckbar a{color:#fff}
+.story .sl2 .lg{display:flex;align-items:center;justify-content:center;height:110px;padding:14px 20px;background:var(--navy);border-radius:14px;transition:transform .15s}.story .sl2 .lg:hover{transform:translateY(-2px)}.story .sl2 .lg img{height:100%;width:auto;max-width:100%}

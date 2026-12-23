@@ -180,3 +180,17 @@ CREDITS = {
  "figlio-di-re": ["Musica: Iossa. Testo: Luigi Grieco, Iossa", "Voci soliste: Antonio Agata, Chiara Granato", "Cori: Luigi Grieco, Dylan Varriale, Giuseppe Ostrowski, Iossa", "Chitarra: Vincenzo Foniciello; mix e master: Vincenzo Zagaria", "Rap in napoletano ispirato da Antonio Capezzuto", "La fede di Maria: adattamento di Nora Scannapieco e Iossa; voce Giusy Carrozza; mix e master Paci Ciotola"],
  "vieni-signor": ["Musica: Iossa, Dylan Varriale. Testo: Vittorio Passaro, Dylan Varriale, Nora Scannapieco", "Voci: Iossa, Vittorio Passaro, Dylan Varriale, Nora Scannapieco", "Produzione, mix e master: Iossa"],
 }
+
+# Artwork (copertina). Fonte: riga © di Spotify, che per queste uscite nomina chi ha fatto la copertina
+# (verificato sulle uscite che avevano già il credito Artwork). Aggiunta in coda ai crediti.
+# Non inserite le uscite con © intestato solo a Iossa, Dylan, Cantàmmo a Gesù! o altri: autore da confermare.
+ART = {
+ "figlio-di-re": "Raffaele De Vita", "san-giuse": "Raffaele De Vita", "montesanto": "Raffaele De Vita",
+ "toccami": "Raffaele De Vita", "tocame": "Raffaele De Vita", "rallegrati": "Raffaele De Vita, Dylan Varriale",
+ "bambino": "Maria Clara Lauría", "andate": "Maria Clara Lauría", "prezioso": "Maria Clara Lauría",
+ "mshalem-acustica": "Maria Clara Lauría", "libano": "Maria Clara Lauría", "ti-faro": "Maria Clara Lauría",
+ "gesu-vivo": "Maria Clara Lauría",
+ "famiglia": "Liza Maslenkova", "alleluia-messa": "Liza Maslenkova", "madre": "Liza Maslenkova", "misteri": "Liza Maslenkova",
+}
+for _k, _v in ART.items():
+    CREDITS.setdefault(_k, []).append("Artwork: " + _v)

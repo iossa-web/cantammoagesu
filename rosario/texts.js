@@ -6,10 +6,10 @@ it:{lang:'it',
  sets:['Misteri della gioia','Misteri della luce','Misteri del dolore','Misteri della gloria'],
  nth:i=>ROMAN[i]+' Mistero',
  ui:{today:'Di oggi',all:'Tutti i 20 misteri',play:'Prega',pause:'Pausa',resume:'Riprendi',start:'Tocca «Prega» per iniziare',end:'Fine del Rosario',load:'Caricamento…',ann:'Mistero',pn:'Padre Nostro',ave:'Ave Maria',gl:'Gloria al Padre',fa:'Preghiera di Fatima',inv:'Invocazioni',prev:'Indietro',next:'Avanti',pos:'Posizione nella preghiera',what:'Misteri da pregare'},
- m:[["L'annuncio dell'Angelo a Maria","La visita di Maria a Elisabetta","La nascita di Gesù","La presentazione di Gesù al Tempio","Il ritrovamento di Gesù nel Tempio"],
-    ["Il battesimo di Gesù al Giordano","Le nozze di Cana","L'annuncio del Regno di Dio","La Trasfigurazione","L'istituzione dell'Eucaristia"],
-    ["L'agonia di Gesù nel Getsemani","La flagellazione di Gesù","La coronazione di spine","Salita di Gesù al Calvario","La crocifissione e morte di Gesù"],
-    ["La risurrezione di Gesù","L'ascensione di Gesù al cielo","La discesa dello Spirito Santo","L'assunzione di Maria al cielo","L'incoronazione di Maria"]],
+ m:[["L’annuncio dell’Angelo a Maria","La visita di Maria a Elisabetta","La nascita di Gesù a Betlemme","La presentazione di Gesù al Tempio","Il ritrovamento di Gesù nel Tempio"],
+    ["Il battesimo di Gesù al Giordano","Il miracolo di Gesù alle nozze di Cana","L’annuncio del Regno di Dio e l’invito alla conversione","La trasfigurazione di Gesù sul monte Tabor","L’istituzione della Santissima Eucaristia"],
+    ["L’agonia di Gesù nell’orto degli ulivi","La flagellazione di Gesù alla colonna","La coronazione di spine di Gesù","La salita di Gesù al Calvario","La crocefissione e morte di Gesù"],
+    ["La risurrezione di Gesù","L’ascensione di Gesù al cielo","La discesa dello Spirito Santo a Pentecoste sulla Chiesa nascente","L’assunzione di Maria al cielo","L’incoronazione di Maria, Regina del cielo e della terra"]],
  pn:['Padre nostro','che sei nei cieli','sia santificato il tuo nome','venga il tuo regno','sia fatta la tua volontà','come in cielo così in terra','dacci oggi il nostro pane quotidiano','e rimetti a noi i nostri debiti','come anche noi li rimettiamo ai nostri debitori','e non abbandonarci alla tentazione','ma liberaci dal male'],
  ave:['Ave Maria','piena di grazia','il Signore è con te','Tu sei benedetta fra le donne','e benedetto è il frutto del tuo seno','Gesù','Santa Maria','Madre di Dio','prega per noi peccatori',"adesso e nell'ora della nostra morte",'Amen'],
  gl:['Gloria al Padre','e al Figlio','e allo Spirito Santo',"Com'era in principio",'e ora e sempre','nei secoli dei secoli','Amen'],
@@ -50,7 +50,7 @@ pt:{lang:'pt-BR',
     ['Agonia de Jesus no Horto','Flagelação de Jesus','Coroação de Espinhos','Jesus carregando a cruz no caminho do Calvário','Crucifixão e morte de Jesus'],
     ['Ressurreição de Jesus','Ascensão de Jesus ao Céu','Vinda do Espírito Santo sobre os Apóstolos','Assunção de Nossa Senhora ao Céu','Coroação de Nossa Senhora como Rainha do Céu e da Terra']],
  pn:['Pai nosso','que estais nos céus','santificado seja o vosso nome','venha a nós o vosso reino','seja feita a vossa vontade','assim na terra como no céu','O pão nosso de cada dia nos dai hoje','perdoai-nos as nossas ofensas','assim como nós perdoamos a quem nos tem ofendido','e não nos deixeis cair em tentação','mas livrai-nos do mal'],
- ave:['Ave Maria','cheia de graça','o Senhor é convosco','Bendita sois vós entre as mulheres','e bendito é o fruto do vosso ventre','Jesus','Santa Maria','Mãe de Deus','rogai por nós, pecadores','agora e na hora de nossa morte','Amém'],
+ ave:['Ave Maria','cheia de graça','o Senhor é convosco','Bendita sois vós entre as mulheres','e bendito é o fruto do vosso ventre','Jesus','Santa Maria','Mãe de Deus','rogai por nós, pecadores','agora e na hora da nossa morte','Amém'],
  gl:['Glória ao Pai','e ao Filho','e ao Espírito Santo','Como era no princípio','agora e sempre','Amém'],
  fa:['Ó meu Jesus','perdoai-nos','livrai-nos do fogo do inferno','levai as almas todas para o céu','e socorrei principalmente as que mais precisarem'],
  inv:['Ó Maria concebida sem pecado','rogai por nós que recorremos a vós','Glorioso São José','rogai por nós','Santos e Anjos todos de Deus','rogai por nós','Mãe do Canto Novo','rogai por nós']}
@@ -64,3 +64,34 @@ Object.assign(T.it.ui,{"settings": "Impostazioni", "asksame": "Vuoi pregare per 
 Object.assign(T.es.ui,{"settings": "Ajustes", "asksame": "¿Quieres rezar por las mismas intenciones?", "same": "Las mismas", "other": "Otras"});
 Object.assign(T.en.ui,{"settings": "Settings", "asksame": "Would you like to pray for the same intentions?", "same": "The same", "other": "Others"});
 Object.assign(T.pt.ui,{"settings": "Configurações", "asksame": "Você quer rezar pelas mesmas intenções?", "same": "As mesmas", "other": "Outras"});
+T.it.opt={"langs": ["Italiano", "Inglese", "Spagnolo", "Portoghese", "Latino"], "labels": ["Lingua", "Misteri", "Velocità", "Versione"], "versions": ["Versione completa", "Versione lunga (20 min)", "Versione breve (15 min)", "Novena a Maria che scioglie i nodi"]};
+T.en.opt={"langs": ["Italian", "English", "Spanish", "Portuguese", "Latin"], "labels": ["Language", "Mysteries", "Speed", "Version"], "versions": ["Full version", "Long version (20 min)", "Short version (15 min)", "Novena to Mary, Undoer of Knots"]};
+T.es.opt={"langs": ["Italiano", "Inglés", "Español", "Portugués", "Latín"], "labels": ["Idioma", "Misterios", "Velocidad", "Versión"], "versions": ["Versión completa", "Versión larga (20 min)", "Versión breve (15 min)", "Novena a María que desata los nudos"]};
+T.pt.opt={"langs": ["Italiano", "Inglês", "Espanhol", "Português", "Latim"], "labels": ["Idioma", "Mistérios", "Velocidade", "Versão"], "versions": ["Versão completa", "Versão longa (20 min)", "Versão breve (15 min)", "Novena a Nossa Senhora Desatadora dos Nós"]};
+T.la={"lang": "la", "sets": ["Mysteria gaudiosa", "Mysteria luminosa", "Mysteria dolorosa", "Mysteria gloriosa"], "m": [["Quem, Virgo, concepisti", "Quem visitando Elisabeth portasti", "Quem, Virgo, genuisti", "Quem in templo praesentasti", "Quem in templo invenisti"], ["Qui apud Iordanem baptizatus est", "Qui ipsum revelavit apud Canense matrimonium", "Qui Regnum Dei annuntiavit", "Qui transfiguratus est", "Qui Eucharistiam instituit"], ["Qui pro nobis sanguinem sudavit", "Qui pro nobis flagellatus est", "Qui pro nobis spinis coronatus est", "Qui pro nobis crucem baiulavit", "Qui pro nobis crucifixus est"], ["Qui resurrexit a mortuis", "Qui in caelum ascendit", "Qui Spiritum Sanctum misit", "Qui te assumpsit", "Qui te in caelis coronavit"]], "sign": ["In nómine Patris", "et Fílii", "et Spíritus Sancti"], "pn": ["Pater noster", "qui es in cælis", "sanctificétur Nomen Tuum", "advéniat Regnum Tuum", "fiat volúntas Tua", "sicut in cælo, et in terra", "Panem nostrum cotidiánum da nobis hódie", "et dimítte nobis débita nostra", "sicut et nos dimíttimus debitóribus nostris", "et ne nos indúcas in tentatiónem", "sed líbera nos a Malo"], "ave": ["Ave, Maria", "grátia plena", "Dóminus tecum", "Benedícta tu in muliéribus", "et benedíctus fructus ventris tui", "Iesus", "Sancta María", "Mater Dei", "ora pro nobis peccatóribus", "nunc et in hora mortis nostræ", "Amen"], "gl": ["Glória Patri", "et Fílio", "et Spirítui Sancto", "Sicut erat in princípio", "et nunc et semper", "et in sæcula sæculórum", "Amen"], "fa": ["O mi Iesu", "dimitte nobis debita nostra", "libera nos ab igne inferni", "conduc in cælum omnes animas", "præsertim illas quæ maxime indigent misericordia tua"], "inv": ["O Maria sine labe concepta", "ora pro nobis qui ad te confugimus", "Gloriose Sancte Ioseph", "ora pro nobis", "Omnes Sancti et Angeli Dei", "orate pro nobis", "Mater Cantici Novi", "ora pro nobis"]};
+T.la.nth=i=>ROMAN[i]+' Mysterium';
+T.la.ui=T.it.ui;
+
+/* Titoli dei misteri: Compendio del Catechismo, appendice (vatican.va). Ordine: gioia, luce, dolore, gloria */
+T.it.m=[["L’annuncio dell’Angelo a Maria","La visita di Maria a Elisabetta","La nascita di Gesù a Betlemme","La presentazione di Gesù al Tempio","Il ritrovamento di Gesù nel Tempio"],
+    ["Il battesimo di Gesù al Giordano","Il miracolo di Gesù alle nozze di Cana","L’annuncio del Regno di Dio e l’invito alla conversione","La trasfigurazione di Gesù sul monte Tabor","L’istituzione della Santissima Eucaristia"],
+    ["L’agonia di Gesù nell’orto degli ulivi","La flagellazione di Gesù alla colonna","La coronazione di spine di Gesù","La salita di Gesù al Calvario","La crocefissione e morte di Gesù"],
+    ["La risurrezione di Gesù","L’ascensione di Gesù al cielo","La discesa dello Spirito Santo a Pentecoste sulla Chiesa nascente","L’assunzione di Maria al cielo","L’incoronazione di Maria, Regina del cielo e della terra"]];
+T.es.m=[["La encarnación del Hijo de Dios","La visitación de Nuestra Señora a su prima Santa Isabel","El nacimiento del Hijo de Dios","La presentación de Jesús en el templo","El Niño Jesús perdido y hallado en el templo"],
+["El Bautismo de Jesús en el Jordán","La autorrevelación de Jesús en las bodas de Caná","El anuncio del Reino de Dios invitando a la conversión","La Transfiguración","La institución de la Eucaristía"],
+["La oración de Jesús en el Huerto","La flagelación del Señor","La coronación de espinas","Jesús con la Cruz a cuestas camino del Calvario","La crucifixión y muerte de Nuestro Señor"],
+["La resurrección del Hijo de Dios","La ascensión del Señor a los cielos","La venida del Espíritu Santo sobre los Apóstoles","La asunción de Nuestra Señora a los cielos","La coronación de la Santísima Virgen como Reina de cielos y tierra"]];
+T.en.m=[["The Annunciation","The Visitation","The Nativity","The Presentation","The Finding in the Temple"],
+["The Baptism of Jesus","The Wedding Feast of Cana","The Proclamation of the Kingdom, with the call to Conversion","The Transfiguration","The Institution of the Eucharist"],
+["The Agony in the Garden","The Scourging at the Pillar","The Crowning with Thorns","The Carrying of the Cross","The Crucifixion"],
+["The Resurrection","The Ascension","The Descent of the Holy Spirit","The Assumption","The Coronation of Mary Queen of Heaven and Earth"]];
+T.pt.m=[["A anunciação do Anjo à Virgem Maria","A visita de Maria a Santa Isabel","O nascimento de Jesus em Belém","A apresentação de Jesus no Templo","A perda e encontro de Jesus no Templo"],
+["O batismo de Jesus no Jordão","A auto-revelação de Jesus nas bodas de Caná","O anúncio do Reino e o convite à conversão","A transfiguração de Jesus no Tabor","A instituição da Eucaristia"],
+["Agonia de Jesus no Horto das Oliveiras","Flagelação de Jesus, preso à coluna","Coroação de espinhos","Jesus carrega a cruz a caminho do Calvário","Jesus é crucificado e morre na cruz"],
+["A ressurreição de Jesus","A ascensão de Jesus ao céu","A descida do Espírito Santo","A assunção da Santíssima Virgem ao céu","A coroação de Nossa Senhora como Rainha do céu e da terra"]];
+T.la.m=[["Annuntiátio","Visitátio","Natívitas","Præsentátio","Invéntio in Templo"],
+["Baptísma apud Iordánem","Autorevelátio apud Cananénse matrimónium","Regni Dei proclamátio coniúncta cum invitaménto ad conversiónem","Transfigurátio","Eucharístiæ Institútio"],
+["Agonía in Hortu","Flagellátio","Coronátio Spinis","Baiulátio Crucis","Crucifíxio et Mors"],
+["Resurréctio","Ascénsio","Descénsus Spíritus Sancti","Assúmptio","Coronátio in Cælo"]];
+/* Fatima, portoghese: testo del Santuario (fatima.pt) */
+T.pt.fa=["Ó meu Jesus","perdoai-nos","livrai-nos do fogo do inferno","levai as almas todas para o céu","principalmente as que mais precisarem"];

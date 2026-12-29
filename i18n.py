@@ -52,9 +52,9 @@ UI = {
  "Misteri del dolore": ("Sorrowful Mysteries", "Misterios dolorosos"),
 }
 UIJS = {
- "it": {"show": "VEDI DISCOGRAFIA COMPLETA", "hide": "NASCONDI DISCOGRAFIA", "back": "\u2190 Indietro"},
- "en": {"show": "SEE FULL DISCOGRAPHY", "hide": "HIDE DISCOGRAPHY", "back": "\u2190 Back"},
- "es": {"show": "VER DISCOGRAFÍA COMPLETA", "hide": "OCULTAR DISCOGRAFÍA", "back": "\u2190 Volver"},
+ "it": {"show": "VEDI DISCOGRAFIA COMPLETA", "hide": "NASCONDI DISCOGRAFIA", "back": "\u2190 Indietro", "ph": "Cerca un brano per nome", "none": "Nessun risultato"},
+ "en": {"show": "SEE FULL DISCOGRAPHY", "hide": "HIDE DISCOGRAPHY", "back": "\u2190 Back", "ph": "Search a song by name", "none": "No results"},
+ "es": {"show": "VER DISCOGRAFÍA COMPLETA", "hide": "OCULTAR DISCOGRAFÍA", "back": "\u2190 Volver", "ph": "Buscar un tema por nombre", "none": "Sin resultados"},
 }
 def ui(s):
     return UI.get(s)

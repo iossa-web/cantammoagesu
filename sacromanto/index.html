@@ -35,8 +35,13 @@ section{width:100%;max-width:640px;margin:-24px auto 0;padding:0 16px 8px;positi
 #salvate{list-style:none;max-height:22dvh;overflow:auto;margin-bottom:10px}
 #salvate li{display:flex;gap:6px;margin-top:6px}
 #salvate button:first-child{flex:1}
-#info figure img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:8px}
-#info figcaption{font-style:italic;font-size:15px}
+#info{padding:18px 0;width:min(94vw,520px)}
+#info>h2,#info>p{padding-left:16px;padding-right:16px}
+#info .voce{flex:none;display:block;margin:12px 0 0;padding:120px 22px 34px;max-width:none;min-height:340px;font-size:18px;line-height:1.5;text-shadow:0 1px 6px #000;background:linear-gradient(#2c1810 0,#2c181055 18%,#2c1810c8 48%,#2c1810d8 80%,#2c1810 100%),var(--foto) center top/cover}
+#info .voce h3{color:#ffc978;font-size:18px}
+#info .voce p{margin-bottom:.6em}
+#info a{color:var(--rose)}
+#info .fonti{font-size:14px}
 #info h3{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--rose);margin:18px 0 6px}
 #opz label{display:block;margin:14px 0}
 #opz select{width:100%;margin-top:4px;text-align-last:center}
@@ -117,11 +122,21 @@ textarea{width:100%;margin:14px 0;min-height:90px;font:400 18px 'The Seasons',se
 </dialog>
 <dialog id="info" aria-labelledby="infot">
   <h2 id="infot">La preghiera del Sacro Manto</h2>
-  <h3>Descrizione</h3><p>In arrivo</p>
-  <h3>La devozione</h3>
-  <figure><img src="reliquia-1.webp" alt="Reliquiario con il manto di san Giuseppe" loading="lazy"><img src="reliquia-2.webp" alt="Il reliquiario in chiesa" loading="lazy"><img src="reliquia-3.webp" alt="Particolare del tessuto nel reliquiario" loading="lazy"><figcaption>La reliquia del manto di san Giuseppe</figcaption></figure>
-  <h3>Curiosità</h3><p>In arrivo</p>
-  <h3>Testimonianze</h3><p>In arrivo</p>
+  <section class="voce" style="--foto:url(reliquia-1.webp)">
+    <h3>La devozione</h3>
+    <p>L’origine della devozione al Sacro Manto di San Giuseppe risale al 22 Agosto 1882, data in cui l’Arcivescovo di Lanciano Mons. F.M. Petrarca ha approvato la devozione a questa pratica, invitando i fedeli a farne uso frequente.</p>
+    <p>Queste orazioni vanno recitate per trenta giorni consecutivi in ricordo dei 30 anni di vita di San Giuseppe a fianco di Gesù. Sono senza numero le grazie che si ottengono ricorrendo a San Giuseppe. E’ cosa buona accostarsi ai Sacramenti e promuovere il culto del Santo.</p>
+  </section>
+  <section class="voce" style="--foto:url(reliquia-2.webp)">
+    <h3>Curiosità</h3>
+    <p>La reliquia del manto di san Giuseppe è custodita a Roma, nella Basilica di Sant’Anastasia al Palatino, in un reliquiario del Seicento, insieme a un frammento del velo di Maria.</p>
+    <p>Secondo la tradizione, fu san Girolamo a portarla a Roma dalla Terra Santa.</p>
+    <p class="fonti">Per approfondire: <a href="https://turismoroma.it/it/node/820" target="_blank" rel="noopener">Turismo Roma</a> · <a href="https://www.graziesangiuseppe.it/" target="_blank" rel="noopener">Grazie San Giuseppe</a></p>
+  </section>
+  <section class="voce" style="--foto:url(reliquia-3.webp)">
+    <h3>Testimonianze</h3>
+    <p>In arrivo</p>
+  </section>
   <p><br><button id="okinfo">Chiudi</button></p>
 </dialog>
 <template id="extra"><div class="extra">

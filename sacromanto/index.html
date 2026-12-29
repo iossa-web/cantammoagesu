@@ -61,6 +61,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 #testo .gap{height:.9em}
 #testo .r{font-style:italic;color:var(--rose)}
 #testo .g{font-style:italic;margin-top:.8em}
+#testo .tondo{font-style:normal}
 #testo .resp{font-weight:700;margin-bottom:.8em}
 #barra{width:100%;height:4px;border-radius:2px;background:#fff2;flex:none}
 #barra b{display:block;height:100%;width:0;background:var(--rose);border-radius:2px}
@@ -205,7 +206,7 @@ function vai(i,daAudio){
   const[titolo,righe]=SEZIONI[pos];
   $('sez').value=pos;
   const box=$('testo');box.textContent='';
-  for(const[k,t]of righe){const p=document.createElement('p');p.className=k;p.textContent=t;box.appendChild(p)}
+  for(const[k,t]of righe){const p=document.createElement('p');p.className=k;if(/\p{Lu}{2}/u.test(t))p.classList.add('tondo');p.textContent=t;box.appendChild(p)}
   if(ultima)box.appendChild($('extra').content.cloneNode(true));
   box.scrollTop=0;
   if(!audio)barra((pos+1)/SEZIONI.length);

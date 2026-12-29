@@ -6,7 +6,8 @@
 <title>Madre del Canto Nuovo · Il Sacro Manto di San Giuseppe</title>
 <base href="/sacromanto/">
 <meta name="description" content="Il Sacro Manto di San Giuseppe - Madre del Canto Nuovo">
-<link rel="icon" href="/images/favicon.png">
+<link rel="icon" href="icona-180.png">
+<link rel="apple-touch-icon" href="icona-180.png">
 <style>
 @font-face{font-family:'The Seasons';src:url('TheSeasons-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'The Seasons';src:url('TheSeasons-Italic.woff2') format('woff2');font-style:italic;font-display:swap}
@@ -191,6 +192,10 @@ const audio=AUDIO?new Audio(AUDIO):null;
 /* intro all'apertura; se il browser blocca l'avvio automatico, parte al primo tocco */
 const intro=new Audio('intro.mp3');
 let pregando=false;
+/* titolo e immagine nel lettore dello schermo bloccato */
+if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({
+  title:'Il Sacro Manto di San Giuseppe',artist:'Madre del Canto Nuovo',
+  artwork:[{src:new URL('icona-512.jpg',document.baseURI).href,sizes:'512x512',type:'image/jpeg'}]});
 const avviaIntro=()=>{if(!pregando&&intro.paused&&!intro.ended)intro.play().catch(()=>{})};
 intro.play().catch(()=>document.addEventListener('click',avviaIntro,{once:true}));
 function mostra(id){for(const s of['inizio','preghiera','chiusura'])$(s).hidden=s!==id}

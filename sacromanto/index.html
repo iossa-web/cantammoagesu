@@ -33,6 +33,13 @@ section{width:100%;max-width:640px;margin:-24px auto 0;padding:0 16px 8px;positi
 #giorno .serie{font-size:17px;margin-bottom:6px}
 #giorno .mese{grid-template-columns:repeat(10,24px);gap:4px}
 #giorno .mese i{width:24px;height:24px;font-size:12px}
+/* passaggio leggero tra le sezioni */
+#testo{transition:opacity .5s ease}
+#testo.esce{opacity:0}
+#testo>*{animation:entra .8s ease both}
+@keyframes entra{from{opacity:0}}
+/* apertura della pagina */
+#testa,#gear,#inizio>*{animation:entra 1.4s ease both}
 #testo .ora{color:#ffc978;text-shadow:0 0 .6px #ffc978}
 /* frasi dette dalla voce che non sono preghiera */
 #testo .detto{color:#93b4c9}
@@ -235,7 +242,7 @@ function vai(i,daAudio){
   for(const[k,v]of righe){const p=document.createElement('p');p.className=k;const parti=[].concat(v);if(/\p{Lu}{2}/u.test(parti.join('')))p.classList.add('tondo');
     for(const f of parti){if(k==='gap')break;const s=document.createElement('span');s.className='f';s.textContent=f;p.appendChild(s)}box.appendChild(p)}
   if(ultima)box.appendChild($('extra').content.cloneNode(true));
-  box.scrollTop=0;scorre=0;
+  box.scrollTop=0;scorre=0;box.classList.remove('esce');
   if(!audio)barra((pos+1)/SEZIONI.length);
   $('prima').disabled=!pos;$('dopo').hidden=ultima;$('fine').hidden=!ultima;
   if(audio&&!daAudio&&INIZI[pos]!=null){if(partito)audio.currentTime=INIZI[pos];else salto=INIZI[pos]||null}
@@ -306,6 +313,8 @@ function scorri(ora){
   requestAnimationFrame(scorri);
   const dt=Math.min(100,ora-prima_);prima_=ora;
   const box=$('testo');
+  /* il testo sfuma un attimo prima del cambio di sezione */
+  box.classList.toggle('esce',!!audio&&!audio.paused&&partito&&INIZI[pos+1]!=null&&INIZI[pos+1]-audio.currentTime<.5&&INIZI[pos+1]>audio.currentTime-.1);
   if(!audio||audio.paused||!partito)return;
   if(Date.now()-toccato<4000){scorre=box.scrollTop;return}
   const meta=punto(audio.currentTime);if(meta==null)return;

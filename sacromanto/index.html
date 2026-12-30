@@ -278,11 +278,21 @@ if(audio){
   audio.onpause=()=>$('play').textContent='Riprendi';
   audio.onended=()=>$('fine').click();
   audio.onloadedmetadata=()=>INIZI.forEach(t=>{const s=document.createElement('span');s.style.left=t/audio.duration*100+'%';$('barra').appendChild(s)});
-  audio.ontimeupdate=()=>{
+  const segui=()=>{
     let i=0;INIZI.forEach((t,k)=>{if(audio.currentTime>=t-.05)i=k});
     if(INIZI.length&&i!==pos)vai(i,true);
     barra(audio.currentTime/audio.duration);evidenzia(audio.currentTime);
   };
+  /* non tutti i telefoni avvisano mentre l'audio va: si controlla anche a intervalli */
+  let avvisi=0,errore='';
+  const prova=/[?&]prova/.test(location.search)?document.body.appendChild(document.createElement('pre')):null;
+  if(prova)prova.style.cssText='position:fixed;left:0;top:0;z-index:99;background:#000;color:#0f0;font:12px monospace;padding:4px;margin:0';
+  const aggiorna=()=>{try{segui()}catch(e){errore=String(e)}};
+  audio.ontimeupdate=()=>{avvisi++;aggiorna()};
+  setInterval(()=>{
+    if(!audio.paused)aggiorna();
+    if(prova)prova.textContent='tempo '+audio.currentTime.toFixed(1)+' / '+Math.round(audio.duration)+'\navvisi '+avvisi+' parte '+pos+' stato '+audio.readyState+(errore?'\n'+errore:'');
+  },250);
   $('barra').onclick=e=>{const r=$('barra').getBoundingClientRect();audio.currentTime=(e.clientX-r.left)/r.width*audio.duration};
 }
 mostraSerie();

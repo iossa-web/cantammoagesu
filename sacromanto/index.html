@@ -189,6 +189,8 @@ function mostraSerie(){
 
 /* ---- preghiera ---- */
 let pos=0;
+/* l'audio si sposta solo dopo che è partito: prima, l'iPhone segna il punto nuovo ma suona dall'inizio */
+let partito=false,salto=null;
 const audio=AUDIO?new Audio(AUDIO):null;
 /* intro all'apertura; se il browser blocca l'avvio automatico, parte al primo tocco */
 const intro=new Audio('intro.mp3');
@@ -212,8 +214,7 @@ function vai(i,daAudio){
   box.scrollTop=0;
   if(!audio)barra((pos+1)/SEZIONI.length);
   $('prima').disabled=!pos;$('dopo').hidden=ultima;$('fine').hidden=!ultima;
-  scrivi('manto-punto',{g:chiave(new Date()),p:pos});
-  if(audio&&!daAudio&&INIZI[pos]!=null)audio.currentTime=INIZI[pos];
+  if(audio&&!daAudio&&INIZI[pos]!=null){if(partito)audio.currentTime=INIZI[pos];else salto=INIZI[pos]||null}
 }
 /* ---- intenzioni, come nel Rosario ---- */
 const lista=()=>{const a=leggi('manto-intenzioni',[]);return Array.isArray(a)?a:[]};
@@ -236,8 +237,7 @@ function inizia(tieni){
   const v=$('intento').value.trim();
   if(tieni&&v){scrivi('manto-intenzioni',[v,...lista().filter(x=>x!==v)].slice(0,30));scrivi('manto-ultima',{g:oggiK(),t:v})}
   pregando=true;intro.pause();$('ask').close();mostra('preghiera');
-  const s=leggi('manto-punto',null);           // riprende dal punto lasciato oggi
-  vai(s&&s.g===oggiK()?s.p:0);
+  salto=null;vai(0);                          // si inizia sempre da capo
   if(audio)audio.play().catch(()=>{});
 }
 $('prega').onclick=()=>{const u=leggi('manto-ultima',null);elenco();chiedi(u&&u.g===oggiK()?u.t:'');$('ask').showModal()};
@@ -247,7 +247,7 @@ $('prima').onclick=()=>vai(pos-1);
 $('dopo').onclick=()=>vai(pos+1);
 $('fine').onclick=()=>{
   const f=new Set(leggi('manto-giorni',[]));f.add(chiave(new Date()));scrivi('manto-giorni',[...f]);
-  scrivi('manto-punto',null);if(audio)audio.pause();
+  if(audio)audio.pause();
   mostraSerie();mostra('chiusura');
 };
 $('casa').onclick=()=>{mostraSerie();mostra('inizio')};
@@ -279,6 +279,11 @@ if(audio){
   audio.onended=()=>$('fine').click();
   audio.onloadedmetadata=()=>INIZI.forEach(t=>{const s=document.createElement('span');s.style.left=t/audio.duration*100+'%';$('barra').appendChild(s)});
   const segui=()=>{
+    if(!partito){
+      if(audio.paused||!(audio.currentTime>.2))return;
+      partito=true;
+      if(salto!=null){audio.currentTime=salto;salto=null}
+    }
     let i=0;INIZI.forEach((t,k)=>{if(audio.currentTime>=t-.05)i=k});
     if(INIZI.length&&i!==pos)vai(i,true);
     barra(audio.currentTime/audio.duration);evidenzia(audio.currentTime);
